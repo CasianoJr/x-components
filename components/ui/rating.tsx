@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Star } from "lucide-react"
@@ -33,18 +35,13 @@ const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
               onClick={() => onChange?.(starValue)}
               onMouseEnter={() => !readOnly && setHover(starValue)}
               onMouseLeave={() => !readOnly && setHover(0)}
-              className={cn(
-                "transition-colors",
-                readOnly ? "cursor-default" : "cursor-pointer",
-              )}
+              className={cn("transition-colors", readOnly ? "cursor-default" : "cursor-pointer")}
               aria-label={`${starValue} star${starValue > 1 ? "s" : ""}`}
             >
               <Star
                 size={size}
                 className={cn(
-                  filled
-                    ? "fill-yellow-400 text-yellow-400"
-                    : "fill-none text-muted-foreground",
+                  filled ? "fill-yellow-400 text-yellow-400" : "fill-none text-muted-foreground",
                   "transition-all",
                 )}
               />

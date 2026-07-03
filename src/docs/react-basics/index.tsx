@@ -32,7 +32,8 @@ export function ReactBasicsPage() {
       <div className="mb-8">
         <h1 className="mb-2 text-3xl font-bold">React API &amp; Patterns</h1>
         <p className="text-muted-foreground">
-          Interactive documentation for {reactHooks.length} React hooks, APIs, and built-in utilities.
+          Interactive documentation for {reactHooks.length} React hooks, APIs, and built-in
+          utilities.
         </p>
       </div>
 
@@ -62,7 +63,9 @@ export function ReactBasicsPage() {
               {items.map((item) => (
                 <button
                   key={item.id}
-                  onClick={() => router.push(`/react-basics/${category === "APIs" ? "api" : "hooks"}/${item.id}`)}
+                  onClick={() =>
+                    router.push(`/react-basics/${category === "APIs" ? "api" : "hooks"}/${item.id}`)
+                  }
                   className="group rounded-lg border p-4 text-left transition-all hover:border-primary/50 hover:shadow-sm"
                 >
                   <div className="mb-1 flex items-center gap-2">

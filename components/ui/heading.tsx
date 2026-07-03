@@ -19,8 +19,7 @@ const headingVariants = cva("font-bold tracking-tight", {
 })
 
 interface HeadingProps
-  extends React.HTMLAttributes<HTMLHeadingElement>,
-    VariantProps<typeof headingVariants> {
+  extends React.HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 }
 
@@ -30,7 +29,7 @@ const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
     return (
       <Comp
         ref={ref}
-        className={cn(headingVariants({ level: level ?? (as ?? "h1") }), className)}
+        className={cn(headingVariants({ level: level ?? as ?? "h1" }), className)}
         {...props}
       />
     )

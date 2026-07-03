@@ -22,7 +22,8 @@ const Price = React.forwardRef<HTMLSpanElement, PriceProps>(
           className,
         )}
       >
-        {currency}{amount.toFixed(2)}
+        {currency}
+        {amount.toFixed(2)}
       </span>
     )
   },

@@ -29,12 +29,12 @@ export function useInfiniteScroll({
             onLoadMore()
           }
         },
-        { rootMargin: `${threshold}px` }
+        { rootMargin: `${threshold}px` },
       )
 
       observerRef.current.observe(node)
     },
-    [onLoadMore, hasMore, threshold, enabled]
+    [onLoadMore, hasMore, threshold, enabled],
   )
 
   return { sentinelRef }

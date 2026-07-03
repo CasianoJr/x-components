@@ -17,7 +17,9 @@ const Sparkline = React.forwardRef<HTMLDivElement, SparklineProps>(
     const range = max - min || 1
     const stepX = width / (data.length - 1)
 
-    const points = data.map((v, i) => `${i * stepX},${height - ((v - min) / range) * (height - 4) - 2}`).join(" ")
+    const points = data
+      .map((v, i) => `${i * stepX},${height - ((v - min) / range) * (height - 4) - 2}`)
+      .join(" ")
 
     return (
       <div ref={ref} className={cn("inline-flex", className)}>

@@ -14,42 +14,40 @@ interface PagerProps {
   className?: string
 }
 
-const Pager = React.forwardRef<HTMLDivElement, PagerProps>(
-  ({ previous, next, className }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          "flex items-center justify-between gap-4 border-t border-border pt-6",
-          className,
+const Pager = React.forwardRef<HTMLDivElement, PagerProps>(({ previous, next, className }, ref) => {
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "flex items-center justify-between gap-4 border-t border-border pt-6",
+        className,
+      )}
+    >
+      <div>
+        {previous ? (
+          <a href={previous.href}>
+            <Button variant="ghost" className="gap-1">
+              <ChevronLeft size={16} />
+              {previous.label}
+            </Button>
+          </a>
+        ) : (
+          <div />
         )}
-      >
-        <div>
-          {previous ? (
-            <a href={previous.href}>
-              <Button variant="ghost" className="gap-1">
-                <ChevronLeft size={16} />
-                {previous.label}
-              </Button>
-            </a>
-          ) : (
-            <div />
-          )}
-        </div>
-        <div>
-          {next ? (
-            <a href={next.href}>
-              <Button variant="ghost" className="gap-1">
-                {next.label}
-                <ChevronRight size={16} />
-              </Button>
-            </a>
-          ) : null}
-        </div>
       </div>
-    )
-  },
-)
+      <div>
+        {next ? (
+          <a href={next.href}>
+            <Button variant="ghost" className="gap-1">
+              {next.label}
+              <ChevronRight size={16} />
+            </Button>
+          </a>
+        ) : null}
+      </div>
+    </div>
+  )
+})
 Pager.displayName = "Pager"
 
 export { Pager, type PagerItem }

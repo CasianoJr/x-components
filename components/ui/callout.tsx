@@ -10,9 +10,12 @@ interface CalloutProps {
 
 const variantStyles = {
   info: "border-info-500/30 bg-info-50 text-info-900 dark:bg-info-900/20 dark:text-info-50",
-  success: "border-success-500/30 bg-success-50 text-success-900 dark:bg-success-900/20 dark:text-success-50",
-  warning: "border-warning-500/30 bg-warning-50 text-warning-900 dark:bg-warning-900/20 dark:text-warning-50",
-  danger: "border-danger-500/30 bg-danger-50 text-danger-900 dark:bg-danger-900/20 dark:text-danger-50",
+  success:
+    "border-success-500/30 bg-success-50 text-success-900 dark:bg-success-900/20 dark:text-success-50",
+  warning:
+    "border-warning-500/30 bg-warning-50 text-warning-900 dark:bg-warning-900/20 dark:text-warning-50",
+  danger:
+    "border-danger-500/30 bg-danger-50 text-danger-900 dark:bg-danger-900/20 dark:text-danger-50",
 }
 
 const Callout = React.forwardRef<HTMLDivElement, CalloutProps>(

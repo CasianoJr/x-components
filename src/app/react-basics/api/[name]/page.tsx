@@ -1,6 +1,6 @@
 import { getReactDocById } from "@/docs/react-basics/react-data"
 import { reactBasicsDocMetadata } from "@/docs/seo"
-import { ReactApiDoc } from "@/docs/react-basics/hook-doc"
+import { ReactApiDoc } from "@/docs/react-basics/api-doc"
 
 interface Props {
   params: Promise<{ name: string }>

@@ -30,7 +30,9 @@ const Trend = React.forwardRef<HTMLSpanElement, TrendProps>(
         ) : (
           <Minus size={14} />
         )}
-        {format === "percentage" ? `${Math.abs(value).toFixed(1)}%` : Math.abs(value).toLocaleString()}
+        {format === "percentage"
+          ? `${Math.abs(value).toFixed(1)}%`
+          : Math.abs(value).toLocaleString()}
       </span>
     )
   },

@@ -17,9 +17,7 @@ const DescriptionList = React.forwardRef<HTMLDListElement, DescriptionListProps>
       <dl ref={ref} className={cn("divide-y divide-border", className)}>
         {items.map((item, i) => (
           <div key={i} className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
-            <dt className="min-w-[120px] text-sm font-medium text-muted-foreground">
-              {item.term}
-            </dt>
+            <dt className="min-w-[120px] text-sm font-medium text-muted-foreground">{item.term}</dt>
             <dd className="text-sm">{item.description}</dd>
           </div>
         ))}

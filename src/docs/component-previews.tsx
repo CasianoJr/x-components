@@ -1,28 +1,68 @@
 "use client"
 
 import { useState } from "react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -105,15 +145,27 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <div className="flex -space-x-2">
-        <Avatar className="border-2 border-background"><AvatarImage src="https://github.com/shadcn.png" /><AvatarFallback>CN</AvatarFallback></Avatar>
-        <Avatar className="border-2 border-background"><AvatarFallback>JD</AvatarFallback></Avatar>
-        <Avatar className="border-2 border-background"><AvatarFallback>AK</AvatarFallback></Avatar>
+        <Avatar className="border-2 border-background">
+          <AvatarImage src="https://github.com/shadcn.png" />
+          <AvatarFallback>CN</AvatarFallback>
+        </Avatar>
+        <Avatar className="border-2 border-background">
+          <AvatarFallback>JD</AvatarFallback>
+        </Avatar>
+        <Avatar className="border-2 border-background">
+          <AvatarFallback>AK</AvatarFallback>
+        </Avatar>
       </div>
     ),
     () => (
       <div className="flex items-center gap-3">
-        <Avatar className="size-8"><AvatarFallback>U</AvatarFallback></Avatar>
-        <div><p className="text-sm font-medium">User Name</p><p className="text-xs text-muted-foreground">user@example.com</p></div>
+        <Avatar className="size-8">
+          <AvatarFallback>U</AvatarFallback>
+        </Avatar>
+        <div>
+          <p className="text-sm font-medium">User Name</p>
+          <p className="text-xs text-muted-foreground">user@example.com</p>
+        </div>
       </div>
     ),
   ],
@@ -150,21 +202,34 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <div className="flex gap-2">
-        <Button variant="ghost" size="icon"><Search className="size-4" /></Button>
-        <Button variant="ghost" size="icon"><Bell className="size-4" /></Button>
+        <Button variant="ghost" size="icon">
+          <Search className="size-4" />
+        </Button>
+        <Button variant="ghost" size="icon">
+          <Bell className="size-4" />
+        </Button>
       </div>
     ),
     () => (
-      <Button variant="link" className="h-auto p-0">Go to Dashboard</Button>
+      <Button variant="link" className="h-auto p-0">
+        Go to Dashboard
+      </Button>
     ),
   ],
 
   card: [
     () => (
       <Card className="w-64">
-        <CardHeader><CardTitle className="text-base">Wireless Headphones</CardTitle><CardDescription>Noise-canceling Bluetooth</CardDescription></CardHeader>
-        <CardContent><p className="text-lg font-bold">$79.99</p></CardContent>
-        <CardFooter><Button className="w-full">Add to Cart</Button></CardFooter>
+        <CardHeader>
+          <CardTitle className="text-base">Wireless Headphones</CardTitle>
+          <CardDescription>Noise-canceling Bluetooth</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-lg font-bold">$79.99</p>
+        </CardContent>
+        <CardFooter>
+          <Button className="w-full">Add to Cart</Button>
+        </CardFooter>
       </Card>
     ),
     () => (
@@ -180,8 +245,13 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <Card>
-        <CardHeader><CardTitle className="text-base">Profile</CardTitle><CardDescription>Manage your public profile</CardDescription></CardHeader>
-        <CardContent><Input placeholder="Display name" /></CardContent>
+        <CardHeader>
+          <CardTitle className="text-base">Profile</CardTitle>
+          <CardDescription>Manage your public profile</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Input placeholder="Display name" />
+        </CardContent>
       </Card>
     ),
   ],
@@ -209,12 +279,22 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
       return (
         <div className="space-y-1">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={all || (indet ? "indeterminate" : false)} onCheckedChange={(v) => setChecked([!!v, !!v])} />
+            <Checkbox
+              checked={all || (indet ? "indeterminate" : false)}
+              onCheckedChange={(v) => setChecked([!!v, !!v])}
+            />
             <span className="font-medium">All items</span>
           </label>
           {["Item A", "Item B"].map((item, i) => (
             <label key={item} className="ml-6 flex items-center gap-2 text-sm">
-              <Checkbox checked={checked[i]} onCheckedChange={(v) => { const n = [...checked]; n[i] = !!v; setChecked(n) }} />
+              <Checkbox
+                checked={checked[i]}
+                onCheckedChange={(v) => {
+                  const n = [...checked]
+                  n[i] = !!v
+                  setChecked(n)
+                }}
+              />
               {item}
             </label>
           ))}
@@ -263,18 +343,33 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   dialog: [
     () => (
       <Dialog>
-        <DialogTrigger asChild><Button variant="destructive" size="sm">Delete</Button></DialogTrigger>
+        <DialogTrigger asChild>
+          <Button variant="destructive" size="sm">
+            Delete
+          </Button>
+        </DialogTrigger>
         <DialogContent>
-          <DialogHeader><DialogTitle>Are you sure?</DialogTitle><DialogDescription>This action cannot be undone.</DialogDescription></DialogHeader>
-          <DialogFooter><Button variant="outline">Cancel</Button><Button variant="destructive">Delete</Button></DialogFooter>
+          <DialogHeader>
+            <DialogTitle>Are you sure?</DialogTitle>
+            <DialogDescription>This action cannot be undone.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline">Cancel</Button>
+            <Button variant="destructive">Delete</Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     ),
     () => (
       <Dialog>
-        <DialogTrigger asChild><Button size="sm">Sign In</Button></DialogTrigger>
+        <DialogTrigger asChild>
+          <Button size="sm">Sign In</Button>
+        </DialogTrigger>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader><DialogTitle>Sign In</DialogTitle><DialogDescription>Enter your credentials.</DialogDescription></DialogHeader>
+          <DialogHeader>
+            <DialogTitle>Sign In</DialogTitle>
+            <DialogDescription>Enter your credentials.</DialogDescription>
+          </DialogHeader>
           <div className="space-y-4">
             <Input placeholder="Email" />
             <Input placeholder="Password" type="password" />
@@ -287,10 +382,14 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
       const [open, setOpen] = useState(false)
       return (
         <div>
-          <Button size="sm" onClick={() => setOpen(true)}>Open Modal</Button>
+          <Button size="sm" onClick={() => setOpen(true)}>
+            Open Modal
+          </Button>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent>
-              <DialogHeader><DialogTitle>Controlled Dialog</DialogTitle></DialogHeader>
+              <DialogHeader>
+                <DialogTitle>Controlled Dialog</DialogTitle>
+              </DialogHeader>
               <p className="text-sm text-muted-foreground">This dialog is controlled via state.</p>
             </DialogContent>
           </Dialog>
@@ -302,7 +401,11 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   "dropdown-menu": [
     () => (
       <DropdownMenu>
-        <DropdownMenuTrigger asChild><Button variant="outline" size="sm">John Doe</Button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" size="sm">
+            John Doe
+          </Button>
+        </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuSeparator />
@@ -316,7 +419,11 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <DropdownMenu>
-        <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><Search className="size-4" /></Button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <Search className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem>Edit</DropdownMenuItem>
           <DropdownMenuItem>Duplicate</DropdownMenuItem>
@@ -327,7 +434,11 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <DropdownMenu>
-        <DropdownMenuTrigger asChild><Button variant="outline" size="sm">Share</Button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" size="sm">
+            Share
+          </Button>
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>Copy Link</DropdownMenuItem>
           <DropdownMenuItem>Email</DropdownMenuItem>
@@ -389,7 +500,11 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   popover: [
     () => (
       <Popover>
-        <PopoverTrigger asChild><Button variant="ghost" size="icon"><HelpCircle className="size-4" /></Button></PopoverTrigger>
+        <PopoverTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <HelpCircle className="size-4" />
+          </Button>
+        </PopoverTrigger>
         <PopoverContent side="right" className="w-64 text-sm">
           <p className="font-medium">API Key</p>
           <p className="text-muted-foreground">Your API key is used to authenticate requests.</p>
@@ -398,13 +513,19 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <Popover>
-        <PopoverTrigger asChild><Button variant="outline" size="sm">Pick a date</Button></PopoverTrigger>
+        <PopoverTrigger asChild>
+          <Button variant="outline" size="sm">
+            Pick a date
+          </Button>
+        </PopoverTrigger>
         <PopoverContent className="w-auto p-4 text-sm">Calendar would render here</PopoverContent>
       </Popover>
     ),
     () => (
       <Popover>
-        <PopoverTrigger asChild><Button size="sm">Add Member</Button></PopoverTrigger>
+        <PopoverTrigger asChild>
+          <Button size="sm">Add Member</Button>
+        </PopoverTrigger>
         <PopoverContent className="w-72">
           <div className="grid gap-3">
             <h4 className="text-sm font-medium">Invite Member</h4>
@@ -419,7 +540,10 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   progress: [
     () => (
       <div className="space-y-2">
-        <div className="flex justify-between text-sm"><span>Uploading...</span><span>60%</span></div>
+        <div className="flex justify-between text-sm">
+          <span>Uploading...</span>
+          <span>60%</span>
+        </div>
         <Progress value={60} />
       </div>
     ),
@@ -440,22 +564,40 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   "radio-group": [
     () => (
       <RadioGroup defaultValue="card">
-        <div className="flex items-center gap-2 text-sm"><RadioGroupItem value="card" id="card" /><Label htmlFor="card">Credit Card</Label></div>
-        <div className="flex items-center gap-2 text-sm"><RadioGroupItem value="paypal" id="paypal" /><Label htmlFor="paypal">PayPal</Label></div>
+        <div className="flex items-center gap-2 text-sm">
+          <RadioGroupItem value="card" id="card" />
+          <Label htmlFor="card">Credit Card</Label>
+        </div>
+        <div className="flex items-center gap-2 text-sm">
+          <RadioGroupItem value="paypal" id="paypal" />
+          <Label htmlFor="paypal">PayPal</Label>
+        </div>
       </RadioGroup>
     ),
     () => (
       <RadioGroup defaultValue="system">
-        <div className="flex items-center gap-2 text-sm"><RadioGroupItem value="light" id="r-light" /><Label htmlFor="r-light">Light</Label></div>
-        <div className="flex items-center gap-2 text-sm"><RadioGroupItem value="dark" id="r-dark" /><Label htmlFor="r-dark">Dark</Label></div>
+        <div className="flex items-center gap-2 text-sm">
+          <RadioGroupItem value="light" id="r-light" />
+          <Label htmlFor="r-light">Light</Label>
+        </div>
+        <div className="flex items-center gap-2 text-sm">
+          <RadioGroupItem value="dark" id="r-dark" />
+          <Label htmlFor="r-dark">Dark</Label>
+        </div>
       </RadioGroup>
     ),
     () => (
       <div className="space-y-2">
         <p className="text-sm font-medium">What is React?</p>
         <RadioGroup defaultValue="lib">
-          <div className="flex items-center gap-2 rounded-lg border p-2 text-sm"><RadioGroupItem value="lib" id="lib" /><Label htmlFor="lib">A library</Label></div>
-          <div className="flex items-center gap-2 rounded-lg border p-2 text-sm"><RadioGroupItem value="framework" id="framework" /><Label htmlFor="framework">A framework</Label></div>
+          <div className="flex items-center gap-2 rounded-lg border p-2 text-sm">
+            <RadioGroupItem value="lib" id="lib" />
+            <Label htmlFor="lib">A library</Label>
+          </div>
+          <div className="flex items-center gap-2 rounded-lg border p-2 text-sm">
+            <RadioGroupItem value="framework" id="framework" />
+            <Label htmlFor="framework">A framework</Label>
+          </div>
         </RadioGroup>
       </div>
     ),
@@ -465,19 +607,26 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     () => (
       <ScrollArea className="h-24 w-64 rounded-lg border p-2">
         {[1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="py-1 text-sm">Message {i}</div>
+          <div key={i} className="py-1 text-sm">
+            Message {i}
+          </div>
         ))}
       </ScrollArea>
     ),
     () => (
       <ScrollArea className="h-24 w-64 rounded-lg border">
-        <pre className="p-3 text-xs">Line 1: const x = 1{'\n'}Line 2: const y = 2{'\n'}Line 3: const z = 3{'\n'}Line 4: console.log(x){'\n'}Line 5: console.log(y)</pre>
+        <pre className="p-3 text-xs">
+          Line 1: const x = 1{"\n"}Line 2: const y = 2{"\n"}Line 3: const z = 3{"\n"}Line 4:
+          console.log(x){"\n"}Line 5: console.log(y)
+        </pre>
       </ScrollArea>
     ),
     () => (
       <ScrollArea className="h-24 rounded-lg border p-2 text-sm">
         {["Dashboard", "Settings", "Profile", "Analytics", "Reports", "Billing"].map((item) => (
-          <div key={item} className="rounded-md px-3 py-1.5 hover:bg-accent">{item}</div>
+          <div key={item} className="rounded-md px-3 py-1.5 hover:bg-accent">
+            {item}
+          </div>
         ))}
       </ScrollArea>
     ),
@@ -486,7 +635,9 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   select: [
     () => (
       <Select>
-        <SelectTrigger className="w-48"><SelectValue placeholder="Select a country" /></SelectTrigger>
+        <SelectTrigger className="w-48">
+          <SelectValue placeholder="Select a country" />
+        </SelectTrigger>
         <SelectContent>
           <SelectItem value="us">United States</SelectItem>
           <SelectItem value="ca">Canada</SelectItem>
@@ -498,7 +649,9 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
       <div className="flex items-center gap-2">
         <Label className="text-sm">Sort by</Label>
         <Select defaultValue="name">
-          <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-36">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="name">Name</SelectItem>
             <SelectItem value="date">Date</SelectItem>
@@ -509,7 +662,9 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <Select>
-        <SelectTrigger className="w-48"><SelectValue placeholder="Select a role" /></SelectTrigger>
+        <SelectTrigger className="w-48">
+          <SelectValue placeholder="Select a role" />
+        </SelectTrigger>
         <SelectContent>
           <SelectItem value="admin">Admin</SelectItem>
           <SelectItem value="editor">Editor</SelectItem>
@@ -531,10 +686,16 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="size-7"><Search className="size-3.5" /></Button>
-        <Button variant="ghost" size="icon" className="size-7"><Bell className="size-3.5" /></Button>
+        <Button variant="ghost" size="icon" className="size-7">
+          <Search className="size-3.5" />
+        </Button>
+        <Button variant="ghost" size="icon" className="size-7">
+          <Bell className="size-3.5" />
+        </Button>
         <Separator orientation="vertical" className="h-5" />
-        <Button variant="ghost" size="icon" className="size-7"><Search className="size-3.5" /></Button>
+        <Button variant="ghost" size="icon" className="size-7">
+          <Search className="size-3.5" />
+        </Button>
       </div>
     ),
     () => (
@@ -604,7 +765,10 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   switch: [
     () => (
       <div className="flex items-center justify-between rounded-lg border p-3">
-        <div><p className="text-sm font-medium">Dark Mode</p><p className="text-xs text-muted-foreground">Toggle theme</p></div>
+        <div>
+          <p className="text-sm font-medium">Dark Mode</p>
+          <p className="text-xs text-muted-foreground">Toggle theme</p>
+        </div>
         <Switch />
       </div>
     ),
@@ -612,7 +776,9 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
       <div className="space-y-3">
         {["Email", "Push", "SMS"].map((type) => (
           <div key={type} className="flex items-center justify-between">
-            <Label htmlFor={`s-${type}`} className="text-sm">{type} Notifications</Label>
+            <Label htmlFor={`s-${type}`} className="text-sm">
+              {type} Notifications
+            </Label>
             <Switch id={`s-${type}`} />
           </div>
         ))}
@@ -620,7 +786,10 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <div className="flex items-center justify-between rounded-lg border p-3">
-        <div><p className="text-sm font-medium">Beta Features</p><p className="text-xs text-muted-foreground">Access upcoming features</p></div>
+        <div>
+          <p className="text-sm font-medium">Beta Features</p>
+          <p className="text-xs text-muted-foreground">Access upcoming features</p>
+        </div>
         <Switch disabled />
       </div>
     ),
@@ -637,9 +806,21 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow><TableCell className="font-medium">John</TableCell><TableCell>john@example.com</TableCell><TableCell>Admin</TableCell></TableRow>
-          <TableRow><TableCell className="font-medium">Jane</TableCell><TableCell>jane@example.com</TableCell><TableCell>Editor</TableCell></TableRow>
-          <TableRow><TableCell className="font-medium">Bob</TableCell><TableCell>bob@example.com</TableCell><TableCell>Viewer</TableCell></TableRow>
+          <TableRow>
+            <TableCell className="font-medium">John</TableCell>
+            <TableCell>john@example.com</TableCell>
+            <TableCell>Admin</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">Jane</TableCell>
+            <TableCell>jane@example.com</TableCell>
+            <TableCell>Editor</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">Bob</TableCell>
+            <TableCell>bob@example.com</TableCell>
+            <TableCell>Viewer</TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     ),
@@ -654,8 +835,26 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow><TableCell>Widget</TableCell><TableCell>$19.99</TableCell><TableCell>42</TableCell><TableCell><Button variant="ghost" size="icon" className="size-6"><Search className="size-3" /></Button></TableCell></TableRow>
-          <TableRow><TableCell>Gadget</TableCell><TableCell>$29.99</TableCell><TableCell>18</TableCell><TableCell><Button variant="ghost" size="icon" className="size-6"><Search className="size-3" /></Button></TableCell></TableRow>
+          <TableRow>
+            <TableCell>Widget</TableCell>
+            <TableCell>$19.99</TableCell>
+            <TableCell>42</TableCell>
+            <TableCell>
+              <Button variant="ghost" size="icon" className="size-6">
+                <Search className="size-3" />
+              </Button>
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Gadget</TableCell>
+            <TableCell>$29.99</TableCell>
+            <TableCell>18</TableCell>
+            <TableCell>
+              <Button variant="ghost" size="icon" className="size-6">
+                <Search className="size-3" />
+              </Button>
+            </TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     ),
@@ -663,12 +862,22 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
       <Table>
         <TableHeader>
           <TableRow>
-            {["Name", "Value"].map((h) => <TableHead key={h} className="cursor-pointer">{h}</TableHead>)}
+            {["Name", "Value"].map((h) => (
+              <TableHead key={h} className="cursor-pointer">
+                {h}
+              </TableHead>
+            ))}
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow><TableCell>Alpha</TableCell><TableCell>100</TableCell></TableRow>
-          <TableRow><TableCell>Beta</TableCell><TableCell>200</TableCell></TableRow>
+          <TableRow>
+            <TableCell>Alpha</TableCell>
+            <TableCell>100</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Beta</TableCell>
+            <TableCell>200</TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     ),
@@ -677,7 +886,10 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
   tabs: [
     () => (
       <Tabs defaultValue="profile" className="w-full">
-        <TabsList><TabsTrigger value="profile">Profile</TabsTrigger><TabsTrigger value="security">Security</TabsTrigger></TabsList>
+        <TabsList>
+          <TabsTrigger value="profile">Profile</TabsTrigger>
+          <TabsTrigger value="security">Security</TabsTrigger>
+        </TabsList>
         <TabsContent value="profile" className="space-y-3 pt-2">
           <Input placeholder="Display name" />
         </TabsContent>
@@ -688,9 +900,16 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     ),
     () => (
       <Tabs defaultValue="preview" className="w-full">
-        <TabsList><TabsTrigger value="preview">Preview</TabsTrigger><TabsTrigger value="code">Code</TabsTrigger></TabsList>
-        <TabsContent value="preview" className="pt-2"><div className="rounded-lg bg-muted p-4 text-center text-sm">Preview Content</div></TabsContent>
-        <TabsContent value="code" className="pt-2"><div className="rounded-lg bg-muted p-4 font-mono text-xs">{'<div>Code here</div>'}</div></TabsContent>
+        <TabsList>
+          <TabsTrigger value="preview">Preview</TabsTrigger>
+          <TabsTrigger value="code">Code</TabsTrigger>
+        </TabsList>
+        <TabsContent value="preview" className="pt-2">
+          <div className="rounded-lg bg-muted p-4 text-center text-sm">Preview Content</div>
+        </TabsContent>
+        <TabsContent value="code" className="pt-2">
+          <div className="rounded-lg bg-muted p-4 font-mono text-xs">{"<div>Code here</div>"}</div>
+        </TabsContent>
       </Tabs>
     ),
     () => {
@@ -698,11 +917,20 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
       return (
         <div className="w-full">
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="details">Details</TabsTrigger></TabsList>
-            <TabsContent value="overview" className="pt-2 text-sm">Overview content</TabsContent>
-            <TabsContent value="details" className="pt-2 text-sm">Details content</TabsContent>
+            <TabsList>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="details">Details</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview" className="pt-2 text-sm">
+              Overview content
+            </TabsContent>
+            <TabsContent value="details" className="pt-2 text-sm">
+              Details content
+            </TabsContent>
           </Tabs>
-          <Button size="sm" variant="outline" onClick={() => setTab("details")} className="mt-2">Go to Details</Button>
+          <Button size="sm" variant="outline" onClick={() => setTab("details")} className="mt-2">
+            Go to Details
+          </Button>
         </div>
       )
     },
@@ -727,24 +955,42 @@ export const componentPreviews: Record<string, PreviewFn[]> = {
     () => (
       <TooltipProvider>
         <Tooltip>
-          <TooltipTrigger asChild><Button variant="ghost" size="icon"><Search className="size-4" /></Button></TooltipTrigger>
-          <TooltipContent><p>Search</p></TooltipContent>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Search className="size-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Search</p>
+          </TooltipContent>
         </Tooltip>
       </TooltipProvider>
     ),
     () => (
       <TooltipProvider>
         <Tooltip>
-          <TooltipTrigger asChild><span className="inline-block max-w-32 truncate text-sm">Very long product name that gets truncated</span></TooltipTrigger>
-          <TooltipContent><p>Very long product name that gets truncated</p></TooltipContent>
+          <TooltipTrigger asChild>
+            <span className="inline-block max-w-32 truncate text-sm">
+              Very long product name that gets truncated
+            </span>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Very long product name that gets truncated</p>
+          </TooltipContent>
         </Tooltip>
       </TooltipProvider>
     ),
     () => (
       <TooltipProvider>
         <Tooltip>
-          <TooltipTrigger asChild><Button variant="outline" size="sm">Save</Button></TooltipTrigger>
-          <TooltipContent><p>Save (Ctrl+S)</p></TooltipContent>
+          <TooltipTrigger asChild>
+            <Button variant="outline" size="sm">
+              Save
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Save (Ctrl+S)</p>
+          </TooltipContent>
         </Tooltip>
       </TooltipProvider>
     ),

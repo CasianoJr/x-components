@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Upload, X, File } from "lucide-react"
@@ -14,7 +16,10 @@ interface FileUploadProps {
 }
 
 const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
-  ({ value = [], onChange, accept, multiple = true, maxSize, maxFiles, disabled, className }, ref) => {
+  (
+    { value = [], onChange, accept, multiple = true, maxSize, maxFiles, disabled, className },
+    ref,
+  ) => {
     const inputRef = React.useRef<HTMLInputElement>(null)
     const [dragOver, setDragOver] = React.useState(false)
     const [error, setError] = React.useState<string | null>(null)
@@ -45,9 +50,16 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
     return (
       <div ref={ref} className={cn("space-y-2", className)}>
         <div
-          onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+          onDragOver={(e) => {
+            e.preventDefault()
+            setDragOver(true)
+          }}
           onDragLeave={() => setDragOver(false)}
-          onDrop={(e) => { e.preventDefault(); setDragOver(false); validateAndAdd(e.dataTransfer.files) }}
+          onDrop={(e) => {
+            e.preventDefault()
+            setDragOver(false)
+            validateAndAdd(e.dataTransfer.files)
+          }}
           onClick={() => inputRef.current?.click()}
           className={cn(
             "flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 transition-colors hover:bg-muted/50",
@@ -85,7 +97,10 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
                   {Math.round(file.size / 1024)}KB
                 </span>
                 <button
-                  onClick={(e) => { e.stopPropagation(); remove(i) }}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    remove(i)
+                  }}
                   className="text-muted-foreground hover:text-foreground"
                   aria-label={`Remove ${file.name}`}
                 >

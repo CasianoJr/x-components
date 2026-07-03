@@ -30,9 +30,7 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
       <div ref={ref} className={cn("flex -space-x-2", className)}>
         {visible.map((item, i) => (
           <Avatar key={i} className={cn("border-2 border-background", sizeMap[size])}>
-            {item.src ? (
-              <AvatarImage src={item.src} alt={item.alt ?? ""} />
-            ) : null}
+            {item.src ? <AvatarImage src={item.src} alt={item.alt ?? ""} /> : null}
             <AvatarFallback>{item.fallback}</AvatarFallback>
           </Avatar>
         ))}

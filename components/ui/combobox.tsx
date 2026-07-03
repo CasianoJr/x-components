@@ -1,9 +1,18 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 import { Button } from "@/components/ui/button"
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command"
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+} from "@/components/ui/command"
 
 interface ComboboxOption {
   label: string
@@ -21,7 +30,18 @@ interface ComboboxProps {
 }
 
 const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
-  ({ options, value, onChange, placeholder = "Select...", searchPlaceholder = "Search...", emptyText = "No results found.", className }, _ref) => {
+  (
+    {
+      options,
+      value,
+      onChange,
+      placeholder = "Select...",
+      searchPlaceholder = "Search...",
+      emptyText = "No results found.",
+      className,
+    },
+    _ref,
+  ) => {
     const [open, setOpen] = React.useState(false)
 
     const selected = options.find((o) => o.value === value)
@@ -35,7 +55,11 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
             aria-expanded={open}
             className={cn("w-full justify-between", className)}
           >
-            {selected ? selected.label : <span className="text-muted-foreground">{placeholder}</span>}
+            {selected ? (
+              selected.label
+            ) : (
+              <span className="text-muted-foreground">{placeholder}</span>
+            )}
             <ChevronsUpDown size={16} className="shrink-0 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
@@ -56,10 +80,7 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
                   >
                     <Check
                       size={16}
-                      className={cn(
-                        "mr-2",
-                        value === opt.value ? "opacity-100" : "opacity-0",
-                      )}
+                      className={cn("mr-2", value === opt.value ? "opacity-100" : "opacity-0")}
                     />
                     {opt.label}
                   </CommandItem>

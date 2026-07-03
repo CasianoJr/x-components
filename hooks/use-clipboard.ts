@@ -11,16 +11,19 @@ export function useClipboard({ timeout = 2000 } = {}) {
     }
   }, [])
 
-  const copy = useCallback(async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setError(null)
-      timeoutRef.current = setTimeout(() => setCopied(false), timeout)
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error("Failed to copy"))
-    }
-  }, [timeout])
+  const copy = useCallback(
+    async (text: string) => {
+      try {
+        await navigator.clipboard.writeText(text)
+        setCopied(true)
+        setError(null)
+        timeoutRef.current = setTimeout(() => setCopied(false), timeout)
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error("Failed to copy"))
+      }
+    },
+    [timeout],
+  )
 
   return { copy, copied, error }
 }

@@ -17,7 +17,7 @@ export function Sidebar() {
   const filtered = useMemo(() => {
     if (!search.trim()) return groups
     const q = search.toLowerCase()
-    const result: Record<string, typeof groups[string]> = {}
+    const result: Record<string, (typeof groups)[string]> = {}
     for (const [cat, items] of Object.entries(groups)) {
       const filtered = items.filter(
         (c) => c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q),

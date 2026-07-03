@@ -38,14 +38,14 @@ export function usePagination({
       const rightItemCount = 3 + 2 * siblingCount
       const rightRange = Array.from(
         { length: rightItemCount },
-        (_, i) => totalPages - rightItemCount + i + 1
+        (_, i) => totalPages - rightItemCount + i + 1,
       )
       return [1, "...", ...rightRange]
     }
 
     const middleRange = Array.from(
       { length: rightSiblingIndex - leftSiblingIndex + 1 },
-      (_, i) => leftSiblingIndex + i
+      (_, i) => leftSiblingIndex + i,
     )
     return [1, "...", ...middleRange, "...", totalPages]
   }, [totalPages, currentPage, siblingCount])

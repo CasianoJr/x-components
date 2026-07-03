@@ -28,7 +28,11 @@ export const reactHooks: ReactHookEntry[] = [
     example: `const [count, setCount] = useState(0)
 return <button onClick={() => setCount(c => c + 1)}>{count}</button>`,
     params: [
-      { name: "initialState", type: "S | (() => S)", description: "The initial state value or a function that returns it." },
+      {
+        name: "initialState",
+        type: "S | (() => S)",
+        description: "The initial state value or a function that returns it.",
+      },
     ],
     examples: [
       `// Counter
@@ -56,8 +60,16 @@ const update = (field, value) => setForm(prev => ({ ...prev, [field]: value }))`
   return () => { /* cleanup */ }
 }, [count])`,
     params: [
-      { name: "effect", type: "() => (() => void) | void", description: "The side effect function. Optionally returns a cleanup function." },
-      { name: "deps", type: "any[]", description: "Dependency array. The effect re-runs only when dependencies change." },
+      {
+        name: "effect",
+        type: "() => (() => void) | void",
+        description: "The side effect function. Optionally returns a cleanup function.",
+      },
+      {
+        name: "deps",
+        type: "any[]",
+        description: "Dependency array. The effect re-runs only when dependencies change.",
+      },
     ],
     examples: [
       `// Subscription
@@ -83,12 +95,11 @@ useEffect(() => {
     description: "Returns a mutable ref object whose .current property persists across renders.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
     signature: "const ref = useRef<T>(initialValue: T)",
-    usage: "useRef is commonly used to access DOM elements or store mutable values that don't trigger re-renders.",
+    usage:
+      "useRef is commonly used to access DOM elements or store mutable values that don't trigger re-renders.",
     example: `const inputRef = useRef<HTMLInputElement>(null)
 return <input ref={inputRef} />`,
-    params: [
-      { name: "initialValue", type: "T", description: "Initial value of ref.current." },
-    ],
+    params: [{ name: "initialValue", type: "T", description: "Initial value of ref.current." }],
     examples: [
       `// Track renders
 const renderCount = useRef(0)
@@ -114,8 +125,16 @@ useEffect(() => { prev.current = value }, [value])`,
   return items.sort((a, b) => a.name.localeCompare(b.name))
 }, [items])`,
     params: [
-      { name: "factory", type: "() => T", description: "Function that computes the memoized value." },
-      { name: "deps", type: "any[]", description: "Dependency array. Recomputes when dependencies change." },
+      {
+        name: "factory",
+        type: "() => T",
+        description: "Function that computes the memoized value.",
+      },
+      {
+        name: "deps",
+        type: "any[]",
+        description: "Dependency array. Recomputes when dependencies change.",
+      },
     ],
     examples: [
       `// Filter list
@@ -141,13 +160,18 @@ const chartData = useMemo(
     description: "Returns a memoized callback that only changes when dependencies change.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
     signature: "const cb = useCallback<T>(callback: T, deps: any[])",
-    usage: "useCallback prevents unnecessary re-renders of child components that rely on reference equality.",
+    usage:
+      "useCallback prevents unnecessary re-renders of child components that rely on reference equality.",
     example: `const handleClick = useCallback(() => {
   doSomething(a, b)
 }, [a, b])`,
     params: [
       { name: "callback", type: "T", description: "The callback function to memoize." },
-      { name: "deps", type: "any[]", description: "Dependency array. Returns a new function when dependencies change." },
+      {
+        name: "deps",
+        type: "any[]",
+        description: "Dependency array. Returns a new function when dependencies change.",
+      },
     ],
     examples: [
       `// Event handler
@@ -177,7 +201,11 @@ const fetchData = useCallback(
     example: `const theme = useContext(ThemeContext)
 return <div className={theme === 'dark' ? 'bg-black' : 'bg-white'} />`,
     params: [
-      { name: "context", type: "React.Context<T>", description: "The context object created by createContext." },
+      {
+        name: "context",
+        type: "React.Context<T>",
+        description: "The context object created by createContext.",
+      },
     ],
     examples: [
       `// Theme context
@@ -198,8 +226,10 @@ return user ? <Dashboard /> : <Login />`,
     name: "useReducer",
     description: "An alternative to useState for complex state logic with multiple sub-values.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
-    signature: "const [state, dispatch] = useReducer<R>(reducer: R, initialArg: any, init?: (arg) => any)",
-    usage: "useReducer is preferred when the next state depends on the previous one, or for state machines.",
+    signature:
+      "const [state, dispatch] = useReducer<R>(reducer: R, initialArg: any, init?: (arg) => any)",
+    usage:
+      "useReducer is preferred when the next state depends on the previous one, or for state machines.",
     example: `const reducer = (state, action) => {
   switch (action.type) {
     case 'increment': return { count: state.count + 1 }
@@ -208,9 +238,17 @@ return user ? <Dashboard /> : <Login />`,
 }
 const [state, dispatch] = useReducer(reducer, { count: 0 })`,
     params: [
-      { name: "reducer", type: "(state, action) => state", description: "A reducer function that returns the next state." },
+      {
+        name: "reducer",
+        type: "(state, action) => state",
+        description: "A reducer function that returns the next state.",
+      },
       { name: "initialArg", type: "any", description: "The initial state value." },
-      { name: "init", type: "(initialArg) => any", description: "Optional lazy initializer function." },
+      {
+        name: "init",
+        type: "(initialArg) => any",
+        description: "Optional lazy initializer function.",
+      },
     ],
     examples: [
       `// Counter reducer
@@ -238,7 +276,11 @@ dispatch({ type: 'add', payload: { text: 'New task' } })`,
   setHeight(rect.height)
 }, [])`,
     params: [
-      { name: "effect", type: "() => (() => void) | void", description: "Effect that runs synchronously after DOM mutations." },
+      {
+        name: "effect",
+        type: "() => (() => void) | void",
+        description: "Effect that runs synchronously after DOM mutations.",
+      },
       { name: "deps", type: "any[]", description: "Dependency array." },
     ],
     examples: [
@@ -271,7 +313,11 @@ useLayoutEffect(() => {
 }))`,
     params: [
       { name: "ref", type: "Ref<R>", description: "The ref forwarded from the parent." },
-      { name: "create", type: "() => R", description: "Function that returns the instance to expose." },
+      {
+        name: "create",
+        type: "() => R",
+        description: "Function that returns the instance to expose.",
+      },
       { name: "deps", type: "any[]", description: "Dependency array." },
     ],
     examples: [
@@ -296,11 +342,16 @@ useImperativeHandle(ref, () => ({
     description: "Displays a label for custom hooks in React DevTools.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
     signature: "useDebugValue<T>(value: T, formatter?: (value: T) => string)",
-    usage: "useDebugValue is a dev-only hook that improves the debugging experience for custom hooks.",
+    usage:
+      "useDebugValue is a dev-only hook that improves the debugging experience for custom hooks.",
     example: `useDebugValue(isOnline ? 'Online' : 'Offline')`,
     params: [
       { name: "value", type: "T", description: "The value to display in React DevTools." },
-      { name: "formatter", type: "(value: T) => string", description: "Optional formatter for expensive computations." },
+      {
+        name: "formatter",
+        type: "(value: T) => string",
+        description: "Optional formatter for expensive computations.",
+      },
     ],
     examples: [
       `// Online status
@@ -320,13 +371,13 @@ useDebugValue(date, d => d.toISOString())`,
     description: "Lets you mark a state update as non-urgent, keeping the UI responsive.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
     signature: "const [isPending, startTransition] = useTransition()",
-    usage: "useTransition defers less important updates so the UI stays responsive to urgent input.",
+    usage:
+      "useTransition defers less important updates so the UI stays responsive to urgent input.",
     example: `const [isPending, startTransition] = useTransition()
 startTransition(() => {
   setFilterQuery(input)
 })`,
-    params: [
-    ],
+    params: [],
     examples: [
       `// Tab switch
 const [isPending, startTransition] = useTransition()
@@ -347,12 +398,11 @@ return isPending ? <Spinner /> : <Results data={searchResults} />`,
     description: "Lets you defer re-rendering a non-urgent part of the tree.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
     signature: "const deferredValue = useDeferredValue<T>(value: T)",
-    usage: "useDeferredValue keeps the UI responsive by deferring re-renders of expensive components.",
+    usage:
+      "useDeferredValue keeps the UI responsive by deferring re-renders of expensive components.",
     example: `const deferredQuery = useDeferredValue(query)
 const suggestions = useMemo(() => search(deferredQuery), [deferredQuery])`,
-    params: [
-      { name: "value", type: "T", description: "The value to defer." },
-    ],
+    params: [{ name: "value", type: "T", description: "The value to defer." }],
     examples: [
       `// Deferred search
 const deferred = useDeferredValue(query)
@@ -379,8 +429,7 @@ return <>
   <label htmlFor={id}>Name</label>
   <input id={id} />
 </>`,
-    params: [
-    ],
+    params: [],
     examples: [
       `// Form association
 const id = useId()
@@ -406,8 +455,16 @@ return <input aria-describedby={hasError ? errorId : undefined} />`,
   return items.map(item => <div key={item.id}>{item.name}</div>)
 })`,
     params: [
-      { name: "Component", type: "React.ComponentType<P>", description: "The component to memoize." },
-      { name: "areEqual", type: "(prevProps: P, nextProps: P) => boolean", description: "Optional custom comparison function." },
+      {
+        name: "Component",
+        type: "React.ComponentType<P>",
+        description: "The component to memoize.",
+      },
+      {
+        name: "areEqual",
+        type: "(prevProps: P, nextProps: P) => boolean",
+        description: "Optional custom comparison function.",
+      },
     ],
     examples: [
       `// Memoized component
@@ -438,7 +495,12 @@ return <Suspense fallback={<Spinner />}>
   <MarkdownEditor />
 </Suspense>`,
     params: [
-      { name: "import", type: "() => Promise<{ default: Component }>", description: "A function that returns a Promise resolving to a module with a default export." },
+      {
+        name: "import",
+        type: "() => Promise<{ default: Component }>",
+        description:
+          "A function that returns a Promise resolving to a module with a default export.",
+      },
     ],
     examples: [
       `// Lazy load component
@@ -466,7 +528,11 @@ const LazyComp = React.lazy(() =>
   <AsyncComponent />
 </Suspense>`,
     params: [
-      { name: "fallback", type: "ReactNode", description: "Content to display while children are loading." },
+      {
+        name: "fallback",
+        type: "ReactNode",
+        description: "Content to display while children are loading.",
+      },
       { name: "children", type: "ReactNode", description: "Content to be loaded asynchronously." },
     ],
     examples: [
@@ -499,7 +565,11 @@ const LazyComp = React.lazy(() =>
   setSearchResults(results)
 })`,
     params: [
-      { name: "scope", type: "() => void", description: "A function that calls setState functions to mark as transition." },
+      {
+        name: "scope",
+        type: "() => void",
+        description: "A function that calls setState functions to mark as transition.",
+      },
     ],
     examples: [
       `// Outside component
@@ -530,7 +600,11 @@ return <ThemeContext.Provider value="dark">
   <App />
 </ThemeContext.Provider>`,
     params: [
-      { name: "defaultValue", type: "T", description: "Default value used when no Provider is found." },
+      {
+        name: "defaultValue",
+        type: "T",
+        description: "Default value used when no Provider is found.",
+      },
     ],
     examples: [
       `// Theme context
@@ -569,7 +643,11 @@ return (
   )
 )`,
     params: [
-      { name: "render", type: "(props: P, ref: Ref<T>) => ReactNode", description: "Render function receiving props and a ref." },
+      {
+        name: "render",
+        type: "(props: P, ref: Ref<T>) => ReactNode",
+        description: "Render function receiving props and a ref.",
+      },
     ],
     examples: [
       `// Input with ref
@@ -598,12 +676,25 @@ const FancyInput = forwardRef((props, ref) => {
     description: "Subscribes to an external store and returns its value, ensuring consistency.",
     category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
     signature: "const value = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?)",
-    usage: "useSyncExternalStore is used by libraries like Zustand and Redux to integrate with React's concurrent features.",
+    usage:
+      "useSyncExternalStore is used by libraries like Zustand and Redux to integrate with React's concurrent features.",
     example: `const todos = useSyncExternalStore(store.subscribe, store.getSnapshot)`,
     params: [
-      { name: "subscribe", type: "(onStoreChange: () => void) => () => void", description: "Function to subscribe to store changes." },
-      { name: "getSnapshot", type: "() => T", description: "Function that returns the current store value." },
-      { name: "getServerSnapshot", type: "() => T", description: "Function that returns the snapshot for SSR." },
+      {
+        name: "subscribe",
+        type: "(onStoreChange: () => void) => () => void",
+        description: "Function to subscribe to store changes.",
+      },
+      {
+        name: "getSnapshot",
+        type: "() => T",
+        description: "Function that returns the current store value.",
+      },
+      {
+        name: "getServerSnapshot",
+        type: "() => T",
+        description: "Function that returns the snapshot for SSR.",
+      },
     ],
     examples: [
       `// Subscribe to store
@@ -622,6 +713,222 @@ const size = useSyncExternalStore(
       "Built for library authors — most app code doesn't need this directly.",
       "Provides tear-free reads even during concurrent rendering.",
       "The getServerSnapshot is required for SSR hydration.",
+    ],
+  },
+  {
+    id: "use-insertion-effect",
+    name: "useInsertionEffect",
+    description: "Fires synchronously before all DOM mutations for injecting styles or scripts.",
+    category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
+    signature: "useInsertionEffect(effect: () => (() => void) | void, deps?: any[])",
+    usage:
+      "useInsertionEffect is specifically for CSS-in-JS libraries to inject style rules before layout is read.",
+    example: `useInsertionEffect(() => {
+  const style = document.createElement('style')
+  style.textContent = '.dynamic { color: red }'
+  document.head.appendChild(style)
+  return () => style.remove()
+}, [])`,
+    params: [
+      {
+        name: "effect",
+        type: "() => (() => void) | void",
+        description: "Effect that runs synchronously before DOM mutations.",
+      },
+      { name: "deps", type: "any[]", description: "Dependency array." },
+    ],
+    examples: [
+      `// Inject global styles
+useInsertionEffect(() => {
+  const style = document.createElement('style')
+  style.textContent = dynamicStyles
+  document.head.appendChild(style)
+  return () => style.remove()
+}, [dynamicStyles])`,
+      `// CSS-in-JS
+useInsertionEffect(() => {
+  sheet.insertRules(rules)
+  return () => sheet.clear()
+}, [rules])`,
+    ],
+    notes: [
+      "Designed for CSS-in-JS libraries — most app code should use useEffect or useLayoutEffect.",
+      "Fires before useLayoutEffect and useEffect, but after refs are attached.",
+      "Cannot read layout — the DOM is not yet painted but refs are available.",
+    ],
+  },
+  {
+    id: "use-action-state",
+    name: "useActionState",
+    description:
+      "Manages state for form actions, providing pending state and automatic form reset.",
+    category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
+    signature:
+      "const [state, formAction, isPending] = useActionState(fn, initialState, permalink?)",
+    usage:
+      "useActionState simplifies form handling by managing form state and pending status during server actions.",
+    example: `const [state, formAction, isPending] = useActionState(
+  async (prev, formData) => {
+    const res = await updateUser(formData)
+    return res
+  },
+  null
+)`,
+    params: [
+      {
+        name: "fn",
+        type: "(prevState: S, formData: FormData) => Promise<S>",
+        description: "The server action or async function to call with the form data.",
+      },
+      {
+        name: "initialState",
+        type: "S",
+        description: "The initial state value.",
+      },
+      {
+        name: "permalink",
+        type: "string",
+        description: "Optional URL for progressive enhancement.",
+      },
+    ],
+    examples: [
+      `// Form with action state
+const [state, formAction, isPending] = useActionState(
+  async (prev, formData) => {
+    'use server'
+    const name = formData.get('name')
+    return { success: true, name }
+  },
+  null
+)`,
+      `// Display pending state
+return (
+  <form action={formAction}>
+    <input name="email" />
+    <button disabled={isPending}>
+      {isPending ? 'Saving...' : 'Submit'}
+    </button>
+    {state?.success && <p>Saved!</p>}
+  </form>
+)`,
+    ],
+    notes: [
+      "Introduced in React 19.",
+      "Replaces useFormState which was available in earlier canaries.",
+      "The isPending flag lets you show loading indicators without extra state.",
+    ],
+  },
+  {
+    id: "use-optimistic",
+    name: "useOptimistic",
+    description: "Lets you optimistically update the UI before a server action completes.",
+    category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
+    signature: "const [optimisticState, setOptimistic] = useOptimistic(state, updateFn)",
+    usage:
+      "useOptimistic shows the expected result immediately while the server action is in flight, then reverts on error.",
+    example: `const [optimisticCount, setOptimisticCount] = useOptimistic(
+  count,
+  (current, newValue) => newValue
+)
+const increment = async () => {
+  setOptimisticCount(count + 1)
+  await api.increment()
+}`,
+    params: [
+      {
+        name: "state",
+        type: "T",
+        description: "The current (source-of-truth) state value.",
+      },
+      {
+        name: "updateFn",
+        type: "(currentState: T, optimisticValue: U) => T",
+        description: "Function that merges the optimistic value into the current state.",
+      },
+    ],
+    examples: [
+      `// Optimistic like
+const [optimisticLikes, addOptimisticLike] = useOptimistic(
+  likes,
+  (prev, newLike) => [...prev, newLike]
+)
+const handleLike = async () => {
+  addOptimisticLike({ id: Date.now(), user: currentUser })
+  await api.addLike(postId)
+}`,
+      `// Optimistic message
+const [messages, addOptimistic] = useOptimistic(
+  serverMessages,
+  (msgs, msg) => [...msgs, { ...msg, pending: true }]
+)`,
+    ],
+    notes: [
+      "Introduced in React 19.",
+      "Automatically reverts to the original state if the action rejects.",
+      "Great for likes, messages, and other non-critical UI updates.",
+    ],
+  },
+  {
+    id: "use",
+    name: "use",
+    description: "Lets you consume a promise or context directly inside a component's render.",
+    category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
+    signature: "const value = use<T>(usable: Promise<T> | React.Context<T>)",
+    usage:
+      "use is a React 19 hook that reads the value of a promise or context — it can be called conditionally.",
+    example: `const data = use(fetchData())
+return <div>{data.name}</div>`,
+    params: [
+      {
+        name: "usable",
+        type: "Promise<T> | React.Context<T>",
+        description: "A promise or React context to read from.",
+      },
+    ],
+    examples: [
+      `// With promise
+const data = use(fetchUser(id))
+return <div>{data.name}</div>`,
+      `// With context
+const theme = use(ThemeContext)
+return <div className={theme === 'dark' ? 'dark' : 'light'} />`,
+    ],
+    notes: [
+      "New in React 19 — unlike hooks, use can be called inside conditionals and loops.",
+      "When used with a promise, it suspends the component until the promise resolves.",
+      "When used with a context, it behaves like useContext.",
+    ],
+  },
+  {
+    id: "use-form-status",
+    name: "useFormStatus",
+    description: "Provides the status of a parent form during a form submission.",
+    category: "Hooks" as "Hooks" | "Legacy Hooks" | "APIs",
+    signature: "const { pending, data, method, action } = useFormStatus()",
+    usage:
+      "useFormStatus lets a child component read the pending state and form data of its parent <form>.",
+    example: `function SubmitButton() {
+  const { pending } = useFormStatus()
+  return <button disabled={pending}>{pending ? 'Saving...' : 'Save'}</button>
+}`,
+    params: [],
+    examples: [
+      `// Pending indicator
+function SubmitButton() {
+  const { pending } = useFormStatus()
+  return <button disabled={pending}>{pending ? '...' : 'Submit'}</button>
+}`,
+      `// Access form data
+function FormFields() {
+  const { data } = useFormStatus()
+  const name = data?.get('name')
+  return <p>Current name: {name}</p>
+}`,
+    ],
+    notes: [
+      "Added in React 19 (from react-dom).",
+      "Must be called from a component nested inside a <form> element.",
+      "Returns { pending, data, method, action } — method and action are strings.",
     ],
   },
 ]

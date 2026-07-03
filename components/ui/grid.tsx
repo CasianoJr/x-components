@@ -20,12 +20,7 @@ const Grid = React.forwardRef<HTMLDivElement, GridProps>(
     return (
       <div
         ref={ref}
-        className={cn(
-          "grid",
-          gridCols[cols],
-          gap && `gap-${gap}`,
-          className,
-        )}
+        className={cn("grid", gridCols[cols], gap && `gap-${gap}`, className)}
         {...props}
       />
     )

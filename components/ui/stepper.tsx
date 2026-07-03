@@ -38,12 +38,7 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
                 </p>
               </div>
               {i < steps.length - 1 && (
-                <div
-                  className={cn(
-                    "mx-2 h-0.5 flex-1",
-                    completed ? "bg-primary" : "bg-border",
-                  )}
-                />
+                <div className={cn("mx-2 h-0.5 flex-1", completed ? "bg-primary" : "bg-border")} />
               )}
             </React.Fragment>
           )

@@ -34,9 +34,10 @@ export const metadata: Metadata = {
   description:
     "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/favicon.svg",
+    apple: "/apple-touch-icon.svg",
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     siteName: "x-components",
     locale: "en_US",

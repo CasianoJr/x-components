@@ -27,9 +27,7 @@ const Gauge = React.forwardRef<HTMLDivElement, GaugeProps>(
     const sweep = 1
 
     const path =
-      fraction === 0
-        ? ""
-        : `M ${cx - r} ${cy} A ${r} ${r} 0 ${largeArc} ${sweep} ${x} ${y}`
+      fraction === 0 ? "" : `M ${cx - r} ${cy} A ${r} ${r} 0 ${largeArc} ${sweep} ${x} ${y}`
 
     return (
       <div ref={ref} className={cn("inline-flex flex-col items-center", className)}>

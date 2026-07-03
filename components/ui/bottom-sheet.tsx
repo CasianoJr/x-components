@@ -1,6 +1,16 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerDescription,
+} from "@/components/ui/drawer"
 
 interface BottomSheetProps {
   title?: string

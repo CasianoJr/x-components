@@ -15,10 +15,17 @@ export function Footer() {
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h3 className="text-2xl font-bold font-poppins text-gradient mb-4">Casiano Fernandez</h3>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h3 className="text-2xl font-bold font-poppins text-gradient mb-4">
+              Casiano Fernandez
+            </h3>
             <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Creating digital experiences that inspire and engage. Let&apos;s build something amazing together.
+              Creating digital experiences that inspire and engage. Let&apos;s build something
+              amazing together.
             </p>
           </motion.div>
 
@@ -28,7 +35,9 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Quick Links</h4>
+            <h4 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
+              Quick Links
+            </h4>
             <div className="space-y-2">
               {["Home", "Services", "Resume", "Works", "Contact"].map((link) => (
                 <motion.a

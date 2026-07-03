@@ -13,7 +13,11 @@ interface ReviewCardProps extends React.HTMLAttributes<HTMLDivElement> {
 const ReviewCard = React.forwardRef<HTMLDivElement, ReviewCardProps>(
   ({ author, avatar, rating, date, content, className, ...props }, ref) => {
     return (
-      <div ref={ref} className={cn("rounded-lg border border-border bg-card p-4", className)} {...props}>
+      <div
+        ref={ref}
+        className={cn("rounded-lg border border-border bg-card p-4", className)}
+        {...props}
+      >
         <div className="flex items-center gap-3">
           {avatar ? (
             <img src={avatar} alt={author} className="h-10 w-10 rounded-full object-cover" />

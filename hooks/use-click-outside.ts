@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from "react"
 
 export function useClickOutside<T extends HTMLElement>(
-  handler: (event: MouseEvent | TouchEvent) => void
+  handler: (event: MouseEvent | TouchEvent) => void,
 ): RefObject<T | null> {
   const ref = useRef<T | null>(null)
   const handlerRef = useRef(handler)

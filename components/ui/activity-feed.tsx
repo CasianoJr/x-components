@@ -25,17 +25,12 @@ const ActivityFeed = React.forwardRef<HTMLDivElement, ActivityFeedProps>(
                 <AvatarImage src={item.user.avatar} alt={item.user.name} />
                 <AvatarFallback className="text-xs">{item.user.initials}</AvatarFallback>
               </Avatar>
-              {i < items.length - 1 && (
-                <div className="mt-1 h-full w-px bg-border" />
-              )}
+              {i < items.length - 1 && <div className="mt-1 h-full w-px bg-border" />}
             </div>
             <div className="flex-1">
               <p className="text-sm">
-                <span className="font-medium">{item.user.name}</span>
-                {" "}{item.action}
-                {item.target && (
-                  <span className="font-medium"> {item.target}</span>
-                )}
+                <span className="font-medium">{item.user.name}</span> {item.action}
+                {item.target && <span className="font-medium"> {item.target}</span>}
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground">{item.timestamp}</p>
             </div>

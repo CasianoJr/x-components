@@ -8,7 +8,7 @@ interface UseIntersectionObserverOptions {
 }
 
 export function useIntersectionObserver<T extends Element>(
-  options: UseIntersectionObserverOptions = {}
+  options: UseIntersectionObserverOptions = {},
 ): [RefObject<T | null>, boolean] {
   const { threshold = 0, root = null, rootMargin = "0px", triggerOnce = false } = options
   const ref = useRef<T | null>(null)
@@ -27,7 +27,7 @@ export function useIntersectionObserver<T extends Element>(
           setIsIntersecting(entry.isIntersecting)
         }
       },
-      { threshold, root, rootMargin }
+      { threshold, root, rootMargin },
     )
 
     observer.observe(element)

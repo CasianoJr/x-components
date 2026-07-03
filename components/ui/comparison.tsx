@@ -32,7 +32,9 @@ const Comparison = React.forwardRef<HTMLDivElement, ComparisonProps>(
                   }}
                 />
               </div>
-              {showValues && <span className="w-10 text-right text-sm font-medium">{item.value}</span>}
+              {showValues && (
+                <span className="w-10 text-right text-sm font-medium">{item.value}</span>
+              )}
             </div>
           </div>
         ))}

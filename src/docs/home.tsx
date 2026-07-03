@@ -13,11 +13,17 @@ import {
   Sparkles,
   ShoppingCart,
   Navigation,
+  Type,
+  Code,
+  Map,
+  Accessibility,
+  Settings,
+  FileCode,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { CodeBlock } from "@/components/ui/code-block"
 import { componentRegistry, categoryGroups } from "@/lib/component-data"
-import { cn } from "@/lib/utils"
 
 const iconMap: Record<string, typeof Text> = {
   Text,
@@ -31,22 +37,41 @@ const iconMap: Record<string, typeof Text> = {
   Navigation,
 }
 
+const extraCategories = [
+  { name: "Navigation", icon: Navigation, href: "/components?category=navigation" },
+  { name: "Typography", icon: Type, href: "/components?category=typography" },
+  { name: "Animations", icon: Sparkles, href: "/animations" },
+  { name: "Custom Hooks", icon: Code, href: "/custom-hooks" },
+  { name: "Roadmap", icon: Map, href: "/roadmap" },
+]
+
 const features = [
   {
     title: "Accessible",
-    description: "All components follow WAI-ARIA standards. Keyboard navigable, screen-reader friendly.",
-    gradient: "from-blue-500 to-cyan-500",
+    description:
+      "All components follow WAI-ARIA standards. Keyboard navigable, screen-reader friendly.",
+    icon: Accessibility,
   },
   {
     title: "Customizable",
-    description: "Every component uses Tailwind CSS. Override styles with className or theme variables.",
-    gradient: "from-purple-500 to-pink-500",
+    description:
+      "Every component uses Tailwind CSS. Override styles with className or theme variables.",
+    icon: Settings,
   },
   {
     title: "Fully Typed",
-    description: "Full TypeScript support with exported interfaces and generic types for every component.",
-    gradient: "from-orange-500 to-red-500",
+    description:
+      "Full TypeScript support with exported interfaces and generic types for every component.",
+    icon: FileCode,
   },
+]
+
+const footerLinks = [
+  { href: "/components", label: "Components" },
+  { href: "/custom-hooks", label: "Custom Hooks" },
+  { href: "/animations", label: "Animations" },
+  { href: "/react-basics", label: "React Basics" },
+  { href: "/roadmap", label: "Roadmap" },
 ]
 
 export function HomePage() {
@@ -68,8 +93,8 @@ export function HomePage() {
               A collection of production-ready React components built with{" "}
               <span className="font-semibold text-foreground">shadcn/ui</span>,{" "}
               <span className="font-semibold text-foreground">Radix Primitives</span>, and{" "}
-              <span className="font-semibold text-foreground">Tailwind CSS</span>.
-              Fully accessible, customizable, and typed.
+              <span className="font-semibold text-foreground">Tailwind CSS</span>. Fully accessible,
+              customizable, and typed.
             </p>
             <div className="flex items-center justify-center gap-4">
               <Link href="/components">
@@ -130,6 +155,24 @@ export function HomePage() {
                 </Link>
               )
             })}
+            {extraCategories.map((cat) => {
+              const Icon = cat.icon
+              return (
+                <Link key={cat.name} href={cat.href}>
+                  <Card className="group h-full transition-all hover:border-primary/50 hover:shadow-md">
+                    <CardContent className="flex items-center gap-4 p-5">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="size-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">{cat.name}</h3>
+                        <p className="text-sm text-muted-foreground">Explore now</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -148,13 +191,10 @@ export function HomePage() {
                 viewport={{ once: true }}
               >
                 <Card className="h-full">
-                  <CardContent className="p-6">
-                    <div
-                      className={cn(
-                        "mb-4 h-2 w-full rounded-full bg-gradient-to-r",
-                        feature.gradient,
-                      )}
-                    />
+                  <CardContent className="flex flex-col items-center p-6 text-center">
+                    <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <feature.icon className="size-6" />
+                    </div>
                     <h3 className="mb-2 font-semibold">{feature.title}</h3>
                     <p className="text-sm text-muted-foreground">{feature.description}</p>
                   </CardContent>
@@ -169,12 +209,10 @@ export function HomePage() {
       <section className="px-4 py-16">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 text-2xl font-bold">Quick Start</h2>
-          <p className="mb-6 text-muted-foreground">
-            Import any component and start building:
-          </p>
-          <div className="overflow-hidden rounded-lg border bg-muted text-left">
-            <pre className="overflow-x-auto p-4 text-sm">
-              <code>{`import { Button } from "@/components/ui/button"
+          <p className="mb-6 text-muted-foreground">Import any component and start building:</p>
+          <CodeBlock
+            language="tsx"
+            code={`import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useClipboard } from "@/hooks/use-clipboard"
 
@@ -190,15 +228,29 @@ export function MyComponent() {
       </CardContent>
     </Card>
   )
-}`}</code>
-            </pre>
-          </div>
+}`}
+          />
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t px-4 py-8 text-center text-sm text-muted-foreground">
-        <p>x-components &mdash; Built with Next.js, Radix UI, and Tailwind CSS</p>
+      <footer className="border-t px-4 py-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            x-components &mdash; Built with Next.js, Radix UI, and Tailwind CSS
+          </p>
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </footer>
     </div>
   )

@@ -4,24 +4,24 @@ export function useEventListener<K extends keyof WindowEventMap>(
   eventName: K,
   handler: (event: WindowEventMap[K]) => void,
   element?: Window | HTMLElement | null,
-  options?: AddEventListenerOptions
+  options?: AddEventListenerOptions,
 ): void
 
 export function useEventListener<
   K extends keyof HTMLElementEventMap,
-  T extends HTMLElement = HTMLDivElement
+  T extends HTMLElement = HTMLDivElement,
 >(
   eventName: K,
   handler: (event: HTMLElementEventMap[K]) => void,
   element: T | null,
-  options?: AddEventListenerOptions
+  options?: AddEventListenerOptions,
 ): void
 
 export function useEventListener(
   eventName: string,
   handler: EventListenerOrEventListenerObject,
   element: EventTarget | null = window,
-  options?: AddEventListenerOptions
+  options?: AddEventListenerOptions,
 ) {
   const savedHandler = useRef(handler)
 

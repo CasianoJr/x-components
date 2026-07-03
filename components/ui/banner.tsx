@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { X } from "lucide-react"
@@ -35,7 +37,10 @@ const Banner = React.forwardRef<HTMLDivElement, BannerProps>(
         {children}
         {dismissible && (
           <button
-            onClick={() => { setHidden(true); onDismiss?.() }}
+            onClick={() => {
+              setHidden(true)
+              onDismiss?.()
+            }}
             className="absolute right-2 rounded-sm p-1 opacity-80 hover:opacity-100"
             aria-label="Dismiss"
           >

@@ -1,10 +1,19 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { X, Check, ChevronsUpDown } from "lucide-react"
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command"
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+} from "@/components/ui/command"
 
 interface MultiSelectOption {
   label: string
@@ -24,9 +33,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
     const [open, setOpen] = React.useState(false)
 
     const toggle = (val: string) => {
-      onChange(
-        value.includes(val) ? value.filter((v) => v !== val) : [...value, val],
-      )
+      onChange(value.includes(val) ? value.filter((v) => v !== val) : [...value, val])
     }
 
     const remove = (val: string) => {
@@ -47,11 +54,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                 value.map((v) => {
                   const opt = options.find((o) => o.value === v)
                   return (
-                    <Badge
-                      key={v}
-                      variant="secondary"
-                      className="gap-1 pr-0.5"
-                    >
+                    <Badge key={v} variant="secondary" className="gap-1 pr-0.5">
                       {opt?.label ?? v}
                       <button
                         onClick={(e) => {

@@ -19,9 +19,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
         )}
       >
         {logo && <div className="shrink-0">{logo}</div>}
-        {children && (
-          <div className="flex flex-1 items-center gap-4">{children}</div>
-        )}
+        {children && <div className="flex flex-1 items-center gap-4">{children}</div>}
         {actions && <div className="flex items-center gap-2">{actions}</div>}
       </nav>
     )

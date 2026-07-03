@@ -6,8 +6,7 @@ export type WithAsChild<T = unknown> = T & { asChild?: boolean }
 
 export type StrictPropsWithChildren<P = unknown> = P & { children: React.ReactNode }
 
-export type PolymorphicRef<T extends React.ElementType> =
-  React.ComponentPropsWithRef<T>["ref"]
+export type PolymorphicRef<T extends React.ElementType> = React.ComponentPropsWithRef<T>["ref"]
 
 export type AsElement<T extends React.ElementType = "div"> = {
   as?: T

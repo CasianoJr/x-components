@@ -19,11 +19,7 @@ const StatusDot = React.forwardRef<HTMLSpanElement, StatusDotProps>(
     return (
       <span
         ref={ref}
-        className={cn(
-          "inline-block rounded-full",
-          statusColors[status],
-          className,
-        )}
+        className={cn("inline-block rounded-full", statusColors[status], className)}
         style={{ width: size, height: size }}
         aria-label={status}
       />

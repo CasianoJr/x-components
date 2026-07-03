@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 
-export function TypingAnimation({ roles }: { roles: string[] }) {
+const TypingAnimation = ({ roles }: { roles: string[] }) => {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0)
   const [currentText, setCurrentText] = useState("")
   const [isDeleting, setIsDeleting] = useState(false)
@@ -35,7 +35,7 @@ export function TypingAnimation({ roles }: { roles: string[] }) {
           }
         }
       },
-      isDeleting ? 50 : isPaused ? 2000 : 100
+      isDeleting ? 50 : isPaused ? 2000 : 100,
     )
 
     return () => clearTimeout(timeout)
@@ -58,3 +58,6 @@ export function TypingAnimation({ roles }: { roles: string[] }) {
     </span>
   )
 }
+TypingAnimation.displayName = "TypingAnimation"
+
+export { TypingAnimation }

@@ -14,15 +14,19 @@ interface ProductCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  ({ title, price, originalPrice, image, rating, badge, onAddToCart, className, ...props }, ref) => {
+  (
+    { title, price, originalPrice, image, rating, badge, onAddToCart, className, ...props },
+    ref,
+  ) => {
     return (
       <Card ref={ref} className={cn("overflow-hidden", className)} {...props}>
         <div className="relative aspect-square bg-muted">
           {image ? (
             <img src={image} alt={title} className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-muted-foreground">No image</div>
+            <div className="flex h-full items-center justify-center text-muted-foreground">
+              No image
+            </div>
           )}
           {badge && <Badge className="absolute left-2 top-2">{badge}</Badge>}
         </div>
@@ -31,7 +35,9 @@ const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
           <div className="mt-2 flex items-center gap-2">
             <span className="text-lg font-bold">${price.toFixed(2)}</span>
             {originalPrice && (
-              <span className="text-sm text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
+              <span className="text-sm text-muted-foreground line-through">
+                ${originalPrice.toFixed(2)}
+              </span>
             )}
           </div>
           {rating !== undefined && (
@@ -50,6 +56,14 @@ const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
               ))}
               <span className="ml-1 text-xs text-muted-foreground">{rating.toFixed(1)}</span>
             </div>
+          )}
+          {onAddToCart && (
+            <button
+              onClick={onAddToCart}
+              className="mt-3 w-full rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Add to Cart
+            </button>
           )}
         </CardContent>
       </Card>

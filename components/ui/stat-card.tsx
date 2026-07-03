@@ -47,9 +47,7 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
             </span>
           )}
         </div>
-        {description && (
-          <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-        )}
+        {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
       </div>
     )
   },

@@ -5,7 +5,7 @@ export function formatDate(
     month: "long",
     day: "numeric",
   },
-  locale = "en-US"
+  locale = "en-US",
 ): string {
   return new Intl.DateTimeFormat(locale, options).format(new Date(date))
 }
@@ -30,7 +30,7 @@ export function formatRelativeDate(date: Date | string | number): string {
 export function formatNumber(
   value: number,
   options: Intl.NumberFormatOptions = {},
-  locale = "en-US"
+  locale = "en-US",
 ): string {
   return new Intl.NumberFormat(locale, options).format(value)
 }
@@ -42,21 +42,14 @@ export function formatCompactNumber(value: number, locale = "en-US"): string {
   }).format(value)
 }
 
-export function formatCurrency(
-  value: number,
-  currency = "USD",
-  locale = "en-US"
-): string {
+export function formatCurrency(value: number, currency = "USD", locale = "en-US"): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
   }).format(value)
 }
 
-export function formatPercentage(
-  value: number,
-  fractionDigits = 0
-): string {
+export function formatPercentage(value: number, fractionDigits = 0): string {
   return `${(value * 100).toFixed(fractionDigits)}%`
 }
 

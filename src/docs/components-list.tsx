@@ -36,7 +36,8 @@ export function ComponentsListPage() {
       <div className="mb-8">
         <h1 className="mb-2 text-3xl font-bold">Components</h1>
         <p className="text-muted-foreground">
-          Browse all {componentRegistry.length} components across {categoryGroups.length} categories.
+          Browse all {componentRegistry.length} components across {categoryGroups.length}{" "}
+          categories.
         </p>
       </div>
 

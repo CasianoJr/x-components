@@ -1,5 +1,14 @@
+"use client"
+
 import * as React from "react"
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command"
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+} from "@/components/ui/command"
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 import { Input } from "@/components/ui/input"
 
@@ -20,7 +29,19 @@ interface AutoCompleteProps {
 }
 
 const AutoComplete = React.forwardRef<HTMLDivElement, AutoCompleteProps>(
-  ({ options, value, onChange, onInputChange, placeholder = "Type to search...", emptyText = "No results.", className, disabled }, ref) => {
+  (
+    {
+      options,
+      value,
+      onChange,
+      onInputChange,
+      placeholder = "Type to search...",
+      emptyText = "No results.",
+      className,
+      disabled,
+    },
+    ref,
+  ) => {
     const [open, setOpen] = React.useState(false)
     const [input, setInput] = React.useState(value ?? "")
 

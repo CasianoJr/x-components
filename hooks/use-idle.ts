@@ -6,9 +6,16 @@ interface UseIdleOptions {
 }
 
 const defaultEvents = [
-  "mousemove", "mousedown", "keydown", "keyup",
-  "touchstart", "touchmove", "wheel", "scroll",
-  "click", "focus",
+  "mousemove",
+  "mousedown",
+  "keydown",
+  "keyup",
+  "touchstart",
+  "touchmove",
+  "wheel",
+  "scroll",
+  "click",
+  "focus",
 ]
 
 export function useIdle({ timeout = 300000, events = defaultEvents }: UseIdleOptions = {}) {

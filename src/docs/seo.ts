@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 const SITE_NAME = "x-components"
 const SITE_URL = "https://x-components.vercel.app"
-const DEFAULT_OG_IMAGE = "/og-image-default.png"
+const DEFAULT_OG_IMAGE = "/og-image.svg"
 
 export function homeMetadata(): Metadata {
   return {
@@ -22,8 +22,7 @@ export function homeMetadata(): Metadata {
     twitter: {
       card: "summary_large_image",
       title: `${SITE_NAME} — Production-Ready React Components`,
-      description:
-        "A collection of 175+ production-ready React components.",
+      description: "A collection of 175+ production-ready React components.",
       images: [DEFAULT_OG_IMAGE],
     },
   }
@@ -108,5 +107,23 @@ export function roadmapPageMetadata(): Metadata {
     title: `Frontend Roadmap — ${SITE_NAME}`,
     description:
       "An interactive frontend learning roadmap built with React Flow. 8 tiers from Internet basics to advanced topics. Track your progress.",
+  }
+}
+
+export function animationsPageMetadata(): Metadata {
+  return {
+    title: `Animations & Effects — ${SITE_NAME}`,
+    description:
+      "Browse all scroll-triggered animation components: FadeIn, Parallax, Stagger, and TypingAnimation. Built with framer-motion.",
+  }
+}
+
+export function animationDocMetadata(id: string, name: string): Metadata {
+  return {
+    title: `${name} — Animations & Effects — ${SITE_NAME}`,
+    description: `Documentation for the ${name} animation component: props, usage examples, use cases, and best practices.`,
+    alternates: {
+      canonical: `${SITE_URL}/animations/${id}`,
+    },
   }
 }

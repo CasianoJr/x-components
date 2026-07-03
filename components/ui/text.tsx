@@ -35,7 +35,8 @@ const textVariants = cva("", {
 })
 
 interface TextProps
-  extends Omit<React.HTMLAttributes<HTMLParagraphElement>, "color">,
+  extends
+    Omit<React.HTMLAttributes<HTMLParagraphElement>, "color">,
     VariantProps<typeof textVariants> {
   as?: "p" | "span" | "div" | "label"
 }
@@ -43,7 +44,11 @@ interface TextProps
 const Text = React.forwardRef<HTMLElement, TextProps>(
   ({ className, size, weight, color, as, ...props }, ref) => {
     const Comp = as ?? "p"
-    const allProps = { ref: ref as React.Ref<HTMLElement>, className: cn(textVariants({ size, weight, color, className })), ...props }
+    const allProps = {
+      ref: ref as React.Ref<HTMLElement>,
+      className: cn(textVariants({ size, weight, color, className })),
+      ...props,
+    }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return <Comp {...(allProps as any)} />
   },

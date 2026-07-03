@@ -26,7 +26,7 @@ export function useKeyPress(targetKey: string): boolean {
 export function useKeyPressEvent(
   key: string,
   onKeyDown?: (event: KeyboardEvent) => void,
-  onKeyUp?: (event: KeyboardEvent) => void
+  onKeyUp?: (event: KeyboardEvent) => void,
 ) {
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {

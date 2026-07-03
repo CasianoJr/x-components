@@ -20,7 +20,11 @@ export const customHooks: CustomHookEntry[] = [
     category: "DOM",
     signature: "const { copy, copied, error } = useClipboard({ timeout?: number })",
     params: [
-      { name: "timeout", type: "number", description: "Duration in ms to keep `copied` as true (default: 2000)." },
+      {
+        name: "timeout",
+        type: "number",
+        description: "Duration in ms to keep `copied` as true (default: 2000).",
+      },
     ],
     returns: "{ copy: (text: string) => Promise<void>, copied: boolean, error: Error | null }",
     usage: "Provides a copy function and tracks whether the copy was successful.",
@@ -59,10 +63,15 @@ return <button onClick={() => copy("text")}>{copied ? "OK" : "Copy"}</button>`,
     category: "DOM",
     signature: "const ref = useClickOutside<T>(handler: (event) => void)",
     params: [
-      { name: "handler", type: "(event: MouseEvent | TouchEvent) => void", description: "Callback when a click outside is detected." },
+      {
+        name: "handler",
+        type: "(event: MouseEvent | TouchEvent) => void",
+        description: "Callback when a click outside is detected.",
+      },
     ],
     returns: "RefObject<T | null> — attach to the element you want to detect outside clicks on.",
-    usage: "Returns a ref to attach to an element. The handler fires when clicks occur outside that element.",
+    usage:
+      "Returns a ref to attach to an element. The handler fires when clicks occur outside that element.",
     example: `const ref = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
 return <div ref={ref}>Menu content</div>`,
     examples: [
@@ -94,11 +103,17 @@ return (
     name: "useCountdown",
     description: "Countdown timer that computes remaining time until a target date.",
     category: "Utility",
-    signature: "const { days, hours, minutes, seconds, isExpired, totalSeconds } = useCountdown(targetDate)",
+    signature:
+      "const { days, hours, minutes, seconds, isExpired, totalSeconds } = useCountdown(targetDate)",
     params: [
-      { name: "targetDate", type: "Date | string | number", description: "The target date to count down to." },
+      {
+        name: "targetDate",
+        type: "Date | string | number",
+        description: "The target date to count down to.",
+      },
     ],
-    returns: "{ days: number, hours: number, minutes: number, seconds: number, isExpired: boolean, totalSeconds: number }",
+    returns:
+      "{ days: number, hours: number, minutes: number, seconds: number, isExpired: boolean, totalSeconds: number }",
     usage: "Accepts any date-like value and updates every second with the remaining time.",
     example: `const { days, hours, minutes, seconds, isExpired } = useCountdown("2025-12-31")
 return isExpired ? <p>Expired</p> : <p>{days}d {hours}h {minutes}m {seconds}s</p>`,
@@ -129,7 +144,8 @@ return <progress value={totalSeconds} max={3600} />`,
       { name: "delay", type: "number", description: "Delay in milliseconds." },
     ],
     returns: "T — the debounced value.",
-    usage: "useDebounce delays updating a value until after a specified delay has passed since the last change.",
+    usage:
+      "useDebounce delays updating a value until after a specified delay has passed since the last change.",
     example: `const [query, setQuery] = useState("")
 const debouncedQuery = useDebounce(query, 300)
 useEffect(() => { search(debouncedQuery) }, [debouncedQuery])`,
@@ -155,11 +171,17 @@ return <input onChange={e => save({ text: e.target.value })} />`,
     name: "useDisclosure",
     description: "Manages open/close state for modals, drawers, and popovers.",
     category: "State",
-    signature: "const { isOpen, onOpen, onClose, onToggle, setIsOpen } = useDisclosure(initialState?)",
+    signature:
+      "const { isOpen, onOpen, onClose, onToggle, setIsOpen } = useDisclosure(initialState?)",
     params: [
-      { name: "initialState", type: "boolean", description: "Initial open state (default: false)." },
+      {
+        name: "initialState",
+        type: "boolean",
+        description: "Initial open state (default: false).",
+      },
     ],
-    returns: "{ isOpen: boolean, onOpen: () => void, onClose: () => void, onToggle: () => void, setIsOpen: (value: boolean) => void }",
+    returns:
+      "{ isOpen: boolean, onOpen: () => void, onClose: () => void, onToggle: () => void, setIsOpen: (value: boolean) => void }",
     usage: "Returns memoized handlers and the current state for UI disclosure patterns.",
     example: `const { isOpen, onOpen, onClose } = useDisclosure()
 return (
@@ -200,10 +222,15 @@ return (
     signature: "useDocumentTitle(title: string, preserveOnUnmount?: boolean)",
     params: [
       { name: "title", type: "string", description: "The new document title." },
-      { name: "preserveOnUnmount", type: "boolean", description: "If true, leaves the title changed on unmount (default: false)." },
+      {
+        name: "preserveOnUnmount",
+        type: "boolean",
+        description: "If true, leaves the title changed on unmount (default: false).",
+      },
     ],
     returns: "void",
-    usage: "Sets document.title and restores the previous title on unmount unless preserveOnUnmount is true.",
+    usage:
+      "Sets document.title and restores the previous title on unmount unless preserveOnUnmount is true.",
     example: `useDocumentTitle("Dashboard - My App")
 return <div>Dashboard content</div>`,
     examples: [
@@ -229,13 +256,26 @@ function ProfilePage({ user }) {
     category: "DOM",
     signature: "useEventListener<K>(eventName: K, handler, element?, options?)",
     params: [
-      { name: "eventName", type: "K extends keyof WindowEventMap | HTMLElementEventMap", description: "The event name to listen for." },
+      {
+        name: "eventName",
+        type: "K extends keyof WindowEventMap | HTMLElementEventMap",
+        description: "The event name to listen for.",
+      },
       { name: "handler", type: "(event) => void", description: "Event handler callback." },
-      { name: "element", type: "EventTarget | null", description: "Target element (default: window)." },
-      { name: "options", type: "AddEventListenerOptions", description: "Optional addEventListener options." },
+      {
+        name: "element",
+        type: "EventTarget | null",
+        description: "Target element (default: window).",
+      },
+      {
+        name: "options",
+        type: "AddEventListenerOptions",
+        description: "Optional addEventListener options.",
+      },
     ],
     returns: "void",
-    usage: "Attaches an event listener to the specified element with automatic cleanup and stable handler references.",
+    usage:
+      "Attaches an event listener to the specified element with automatic cleanup and stable handler references.",
     example: `useEventListener("keydown", (e) => {
   if (e.key === "Escape") close()
 })`,
@@ -298,7 +338,11 @@ return (
     category: "DOM",
     signature: "const isIdle = useIdle({ timeout?, events? })",
     params: [
-      { name: "timeout", type: "number", description: "Inactivity timeout in ms (default: 300000 / 5 min)." },
+      {
+        name: "timeout",
+        type: "number",
+        description: "Inactivity timeout in ms (default: 300000 / 5 min).",
+      },
       { name: "events", type: "string[]", description: "Events that reset the idle timer." },
     ],
     returns: "boolean — true when the user is idle.",
@@ -324,15 +368,29 @@ return <p>{isIdle ? "Are you still there?" : "Active"}</p>`,
     name: "useInfiniteScroll",
     description: "Triggers a callback when the user scrolls near the bottom of a list.",
     category: "DOM",
-    signature: "const { sentinelRef } = useInfiniteScroll({ onLoadMore, hasMore, threshold?, enabled? })",
+    signature:
+      "const { sentinelRef } = useInfiniteScroll({ onLoadMore, hasMore, threshold?, enabled? })",
     params: [
-      { name: "onLoadMore", type: "() => void", description: "Callback when the threshold is reached." },
+      {
+        name: "onLoadMore",
+        type: "() => void",
+        description: "Callback when the threshold is reached.",
+      },
       { name: "hasMore", type: "boolean", description: "Whether there is more data to load." },
-      { name: "threshold", type: "number", description: "Distance from bottom in px (default: 200)." },
-      { name: "enabled", type: "boolean", description: "Enable or disable the observer (default: true)." },
+      {
+        name: "threshold",
+        type: "number",
+        description: "Distance from bottom in px (default: 200).",
+      },
+      {
+        name: "enabled",
+        type: "boolean",
+        description: "Enable or disable the observer (default: true).",
+      },
     ],
     returns: "{ sentinelRef: (node: HTMLDivElement | null) => void }",
-    usage: "Place the sentinelRef on a div at the bottom of your list. The callback fires when it becomes visible.",
+    usage:
+      "Place the sentinelRef on a div at the bottom of your list. The callback fires when it becomes visible.",
     example: `const { sentinelRef } = useInfiniteScroll({
   onLoadMore: () => fetchNextPage(),
   hasMore: hasNextPage,
@@ -378,7 +436,11 @@ return <div ref={sentinelRef} />`,
     category: "Utility",
     signature: "useInterval(callback: () => void, delay: number | null)",
     params: [
-      { name: "callback", type: "() => void", description: "Function to call at each interval tick." },
+      {
+        name: "callback",
+        type: "() => void",
+        description: "Function to call at each interval tick.",
+      },
       { name: "delay", type: "number | null", description: "Interval in ms. Pass null to pause." },
     ],
     returns: "void",
@@ -406,12 +468,21 @@ return <Data data={data} />`,
     name: "useIntersectionObserver",
     description: "Observes element visibility with IntersectionObserver.",
     category: "DOM",
-    signature: "const [ref, isIntersecting] = useIntersectionObserver<T>({ threshold?, root?, rootMargin?, triggerOnce? })",
+    signature:
+      "const [ref, isIntersecting] = useIntersectionObserver<T>({ threshold?, root?, rootMargin?, triggerOnce? })",
     params: [
-      { name: "threshold", type: "number | number[]", description: "Visibility threshold (default: 0)." },
+      {
+        name: "threshold",
+        type: "number | number[]",
+        description: "Visibility threshold (default: 0).",
+      },
       { name: "root", type: "Element | null", description: "Root element for the observer." },
       { name: "rootMargin", type: "string", description: "Root margin (default: '0px')." },
-      { name: "triggerOnce", type: "boolean", description: "Only trigger once then disconnect (default: false)." },
+      {
+        name: "triggerOnce",
+        type: "boolean",
+        description: "Only trigger once then disconnect (default: false).",
+      },
     ],
     returns: "[RefObject<T | null>, boolean] — a ref to attach and the intersection state.",
     usage: "Attaches the ref to an element and returns whether it is intersecting the viewport.",
@@ -481,14 +552,20 @@ return (
   {
     id: "use-key-press",
     name: "useKeyPress",
-    description: "Tracks whether a specific key is being pressed, or fires callbacks on key events.",
+    description:
+      "Tracks whether a specific key is being pressed, or fires callbacks on key events.",
     category: "DOM",
     signature: "const isPressed = useKeyPress(targetKey: string)",
     params: [
-      { name: "targetKey", type: "string", description: "The key to listen for (e.g. 'Escape', 'Enter')." },
+      {
+        name: "targetKey",
+        type: "string",
+        description: "The key to listen for (e.g. 'Escape', 'Enter').",
+      },
     ],
     returns: "boolean — true while the key is pressed.",
-    usage: "Returns true when the specified key is currently held down. Also exports useKeyPressEvent for callback-based usage.",
+    usage:
+      "Returns true when the specified key is currently held down. Also exports useKeyPressEvent for callback-based usage.",
     example: `const isPressed = useKeyPress("Escape")
 useEffect(() => { if (isPressed) close() }, [isPressed])`,
     examples: [
@@ -511,7 +588,8 @@ useEffect(() => { if (up) moveUp(); if (down) moveDown() }, [up, down])`,
     name: "useLocalStorage",
     description: "Syncs a state value with localStorage.",
     category: "Storage",
-    signature: "const { value, setValue, remove } = useLocalStorage<T>(key: string, initialValue: T)",
+    signature:
+      "const { value, setValue, remove } = useLocalStorage<T>(key: string, initialValue: T)",
     params: [
       { name: "key", type: "string", description: "localStorage key." },
       { name: "initialValue", type: "T", description: "Default value if nothing is stored." },
@@ -545,11 +623,10 @@ return (
     description: "Locks body scroll when enabled, with scrollbar width compensation.",
     category: "DOM",
     signature: "useLockedBody(locked: boolean)",
-    params: [
-      { name: "locked", type: "boolean", description: "Whether to lock body scrolling." },
-    ],
+    params: [{ name: "locked", type: "boolean", description: "Whether to lock body scrolling." }],
     returns: "void",
-    usage: "Sets overflow: hidden on the body and compensates for scrollbar width to prevent layout shift.",
+    usage:
+      "Sets overflow: hidden on the body and compensates for scrollbar width to prevent layout shift.",
     example: `const [open, setOpen] = useState(false)
 useLockedBody(open)
 return <button onClick={() => setOpen(!open)}>Toggle Modal</button>`,
@@ -581,7 +658,11 @@ return (
     category: "DOM",
     signature: "const matches = useMediaQuery(query: string)",
     params: [
-      { name: "query", type: "string", description: "CSS media query string (e.g. '(min-width: 768px)')." },
+      {
+        name: "query",
+        type: "string",
+        description: "CSS media query string (e.g. '(min-width: 768px)').",
+      },
     ],
     returns: "boolean — whether the query currently matches.",
     usage: "Returns true when the given CSS media query matches the current viewport.",
@@ -706,14 +787,20 @@ return <p>{modKey} + S to save</p>`,
     name: "usePagination",
     description: "Generates a pagination range with ellipsis logic.",
     category: "Utility",
-    signature: "const { totalPages, paginationRange, hasPrevious, hasNext, isFirstPage, isLastPage } = usePagination({ totalItems, pageSize, currentPage, siblingCount? })",
+    signature:
+      "const { totalPages, paginationRange, hasPrevious, hasNext, isFirstPage, isLastPage } = usePagination({ totalItems, pageSize, currentPage, siblingCount? })",
     params: [
       { name: "totalItems", type: "number", description: "Total number of items." },
       { name: "pageSize", type: "number", description: "Items per page." },
       { name: "currentPage", type: "number", description: "The current active page." },
-      { name: "siblingCount", type: "number", description: "Number of sibling pages to show (default: 1)." },
+      {
+        name: "siblingCount",
+        type: "number",
+        description: "Number of sibling pages to show (default: 1).",
+      },
     ],
-    returns: "{ totalPages: number, currentPage: number, paginationRange: (number | '...')[], hasPrevious: boolean, hasNext: boolean, isFirstPage: boolean, isLastPage: boolean }",
+    returns:
+      "{ totalPages: number, currentPage: number, paginationRange: (number | '...')[], hasPrevious: boolean, hasNext: boolean, isFirstPage: boolean, isLastPage: boolean }",
     usage: "Computes page numbers with ellipsis for large page counts.",
     example: `const { paginationRange, hasPrevious, hasNext } = usePagination({
   totalItems: 100, pageSize: 10, currentPage: 1,
@@ -761,9 +848,7 @@ return <div>Page {page} of {paginationRange.length}</div>`,
     description: "Stores the previous value of a variable across renders.",
     category: "Utility",
     signature: "const prevValue = usePrevious<T>(value: T)",
-    params: [
-      { name: "value", type: "T", description: "The current value to track." },
-    ],
+    params: [{ name: "value", type: "T", description: "The current value to track." }],
     returns: "T | undefined — the previous value.",
     usage: "Returns the value from the previous render. Returns undefined on the first render.",
     example: `const [count, setCount] = useState(0)
@@ -793,11 +878,20 @@ return <div className={direction === "up" ? "animate-slide-up" : "animate-slide-
     category: "Animation",
     signature: "useRaf(callback: (deltaTime: number) => void, active?: boolean)",
     params: [
-      { name: "callback", type: "(deltaTime: number) => void", description: "Function called each frame with ms since last frame." },
-      { name: "active", type: "boolean", description: "Whether the loop is active (default: true)." },
+      {
+        name: "callback",
+        type: "(deltaTime: number) => void",
+        description: "Function called each frame with ms since last frame.",
+      },
+      {
+        name: "active",
+        type: "boolean",
+        description: "Whether the loop is active (default: true).",
+      },
     ],
     returns: "void",
-    usage: "Calls the callback on every animation frame with the delta time since the previous frame.",
+    usage:
+      "Calls the callback on every animation frame with the delta time since the previous frame.",
     example: `const [position, setPosition] = useState(0)
 useRaf((dt) => setPosition(p => p + dt * 0.1))
 return <div style={{ transform: \`translateX(\${position}px)\` }} />`,
@@ -855,7 +949,8 @@ return <div style={{ transform: \`translateY(\${y * 0.5}px)\` }}>Parallax conten
     name: "useSessionStorage",
     description: "Syncs a state value with sessionStorage.",
     category: "Storage",
-    signature: "const { value, setValue, remove } = useSessionStorage<T>(key: string, initialValue: T)",
+    signature:
+      "const { value, setValue, remove } = useSessionStorage<T>(key: string, initialValue: T)",
     params: [
       { name: "key", type: "string", description: "sessionStorage key." },
       { name: "initialValue", type: "T", description: "Default value if nothing is stored." },
@@ -893,7 +988,11 @@ return <Wizard currentStep={step} onStepChange={setStep} />`,
     signature: "useTimeout(callback: () => void, delay: number | null)",
     params: [
       { name: "callback", type: "() => void", description: "Function to call after the delay." },
-      { name: "delay", type: "number | null", description: "Delay in ms. Pass null to pause/cancel." },
+      {
+        name: "delay",
+        type: "number | null",
+        description: "Delay in ms. Pass null to pause/cancel.",
+      },
     ],
     returns: "void",
     usage: "Calls the callback once after the specified delay. Pass null to cancel.",
@@ -923,7 +1022,8 @@ return ready ? <Content /> : <Skeleton />`,
     category: "UI",
     signature: "const { toasts, toast, dismiss } = useToast()",
     params: [],
-    returns: "{ toasts: ToasterToast[], toast: (props: Toast) => { id, dismiss, update }, dismiss: (id?: string) => void }",
+    returns:
+      "{ toasts: ToasterToast[], toast: (props: Toast) => { id, dismiss, update }, dismiss: (id?: string) => void }",
     usage: "Returns the current toasts and methods to show/dismiss notifications.",
     example: `const { toast } = useToast()
 return <button onClick={() => toast({ title: "Saved", description: "Changes saved successfully" })}>
@@ -959,7 +1059,8 @@ return <button onClick={() => dismiss(id)}>Dismiss</button>`,
     params: [
       { name: "initialValue", type: "boolean", description: "Initial state (default: false)." },
     ],
-    returns: "{ value: boolean, toggle: () => void, setTrue: () => void, setFalse: () => void, setValue: (value: boolean) => void }",
+    returns:
+      "{ value: boolean, toggle: () => void, setTrue: () => void, setFalse: () => void, setValue: (value: boolean) => void }",
     usage: "Simplifies boolean state management with named handlers for readability.",
     example: `const { value: isOn, toggle } = useToggle()
 return <button onClick={toggle}>{isOn ? "ON" : "OFF"}</button>`,
@@ -1017,7 +1118,8 @@ return (
   },
 ]
 
-export type CustomHookCategory = "Utility" | "DOM" | "State" | "Performance" | "Storage" | "UI" | "Animation"
+export type CustomHookCategory =
+  "Utility" | "DOM" | "State" | "Performance" | "Storage" | "UI" | "Animation"
 
 export function getCustomHookById(id: string) {
   return customHooks.find((h) => h.id === id)

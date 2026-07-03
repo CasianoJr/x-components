@@ -35,10 +35,7 @@ const ProgressSteps = React.forwardRef<HTMLDivElement, ProgressStepsProps>(
                 </div>
                 {i < steps.length - 1 && (
                   <div
-                    className={cn(
-                      "mt-1 h-full w-0.5",
-                      completed ? "bg-primary" : "bg-border",
-                    )}
+                    className={cn("mt-1 h-full w-0.5", completed ? "bg-primary" : "bg-border")}
                   />
                 )}
               </div>

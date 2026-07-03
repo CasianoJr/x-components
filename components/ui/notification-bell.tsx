@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Bell } from "lucide-react"
@@ -40,10 +42,7 @@ const NotificationBell = React.forwardRef<HTMLDivElement, NotificationBellProps>
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <p className="text-sm font-semibold">Notifications</p>
             {unread > 0 && onMarkAllRead && (
-              <button
-                onClick={onMarkAllRead}
-                className="text-xs text-primary hover:underline"
-              >
+              <button onClick={onMarkAllRead} className="text-xs text-primary hover:underline">
                 Mark all read
               </button>
             )}

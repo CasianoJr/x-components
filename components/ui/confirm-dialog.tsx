@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   AlertDialog,
@@ -23,7 +25,18 @@ interface ConfirmDialogProps {
 }
 
 const ConfirmDialog = React.forwardRef<HTMLDivElement, ConfirmDialogProps>(
-  ({ title, description, confirmLabel = "Confirm", cancelLabel = "Cancel", variant = "destructive", onConfirm, children }, _ref) => {
+  (
+    {
+      title,
+      description,
+      confirmLabel = "Confirm",
+      cancelLabel = "Cancel",
+      variant = "destructive",
+      onConfirm,
+      children,
+    },
+    _ref,
+  ) => {
     const [open, setOpen] = React.useState(false)
 
     return (

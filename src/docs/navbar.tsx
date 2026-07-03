@@ -8,6 +8,7 @@ import { DarkModeToggle } from "./dark-mode-toggle"
 const navLinks = [
   { href: "/components", label: "Components" },
   { href: "/react-basics", label: "React Basics" },
+  { href: "/animations", label: "Animations" },
   { href: "/custom-hooks", label: "Custom Hooks" },
   { href: "/roadmap", label: "Roadmap" },
 ]

@@ -1,7 +1,9 @@
 # Documentation App — Plan
 
 ## Goal
+
 Build a documentation site for the `components/ui/` library that:
+
 - Lives in this repo (no separate project)
 - Is served locally so we can **prove it works**
 - Auto-discovers components from `components/ui/`
@@ -12,6 +14,7 @@ Build a documentation site for the `components/ui/` library that:
 - Includes a **Frontend Roadmap** (`/roadmap`) — an interactive DAG (Directed Acyclic Graph) built with `@xyflow/react` showing a complete frontend learning path, inspired by roadmap.sh
 
 ## High-Level Vision
+
 Transform this repo into a **comprehensive React component library** with **175+ components** across 12 categories, plus a **React API reference** covering all built-in hooks and patterns, plus an **interactive Frontend Roadmap** (<https://roadmap.sh/frontend>) built with `@xyflow/react`. Every component in `components-list.md` that doesn't exist yet will be built. Where a conventional/popular implementation exists (radix-ui, react-aria, ark-ui, shadcn patterns), we defer to that convention — revising existing code if needed to match the standard approach.
 
 ---
@@ -23,6 +26,7 @@ Since the repo has **no package.json** or build tooling, we need to add one.
 **Decision:** Use **Next.js with App Router** — SSR/SSG built-in, file-based routing, Metadata API for SEO, zero-config TypeScript and Tailwind.
 
 ### Steps:
+
 1. `npx create-next-app@latest . -- --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"` in the repo root (or manually add `package.json`, `next.config.ts`, `tsconfig.json`)
 2. Install deps: `lucide-react`, `framer-motion`, `@xyflow/react`, `class-variance-authority`, `clsx`, `tailwind-merge`
 3. Create `public/` with `robots.txt`, `sitemap.xml`, `favicon.ico`, `og-image-default.png`, `apple-touch-icon.png`
@@ -84,6 +88,7 @@ export default eslintConfig
 **Plugins:** `prettier-plugin-tailwindcss` to auto-sort Tailwind classes.
 
 **Integration:**
+
 - Prettier as sole formatter
 - `eslint-config-prettier` disables conflicting ESLint rules
 - VS Code format on save
@@ -131,6 +136,7 @@ export default eslintConfig
 ## 3. Component Architecture & Conventions
 
 ### Guiding Principles
+
 1. **Follow established conventions.** For each component, use the most popular, battle-tested library if one exists:
    - **Radix UI Primitives** — for complex accessible components (dialog, popover, select, dropdown, menu, tabs, accordion, etc.)
    - **react-aria / @react-aria** — for headless behavior patterns
@@ -143,6 +149,7 @@ export default eslintConfig
 3. **Consistency above all.** Every component must follow the same patterns: `React.forwardRef`, `cn()` utility, `cva()` for variants, named exports, `displayName`, and the same file structure.
 
 ### Code Style Rules
+
 1. **Arrow functions only.** Never use `function` declarations. All components, hooks, and helpers use `const Name = () => {}` or `const Name = React.forwardRef(...)` syntax.
 2. **No default exports.** Always named exports (`export { Component }` at the bottom).
 3. **No semicolons.** Follow the existing convention (no semicolons in current codebase).
@@ -152,6 +159,7 @@ export default eslintConfig
 7. **Destructure props** in the function signature, spread extras as `...props`.
 
 ### Implementation Standard for Every Component
+
 ```tsx
 "use client"
 import * as React from "react"
@@ -167,26 +175,23 @@ const componentVariants = cva("base-styles", {
 })
 
 interface ComponentProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof componentVariants> {}
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof componentVariants> {}
 
 const Component = React.forwardRef<HTMLDivElement, ComponentProps>(
   ({ className, variant, size, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={cn(componentVariants({ variant, size, className }))}
-        {...props}
-      />
+      <div ref={ref} className={cn(componentVariants({ variant, size, className }))} {...props} />
     )
-  }
+  },
 )
 Component.displayName = "Component"
 export { Component, componentVariants }
 ```
 
 ### Props Documentation Standard
+
 Every component's props must be documented in `src/docs/component-data.ts` with:
+
 - Full prop name
 - TypeScript type string
 - Default value
@@ -207,14 +212,14 @@ x-components/
 │   └── ui/                  ← shadcn-style UI primitives (48 existing)
 │       ├── accordion.tsx    ← existing
 │       ├── button.tsx       ← existing
-│       └── ...              
+│       └── ...
 ├── hooks/                   ← all hooks (29 existing)
 │   ├── index.ts             ← barrel re-export
 │   ├── use-mobile.ts        ← moved from components/ui/
 │   ├── use-toast.ts         ← moved from components/ui/
 │   ├── use-clipboard.ts     ← new
 │   ├── use-debounce.ts      ← new
-│   └── ...                  
+│   └── ...
 ├── utils/                   ← all utilities (13 existing)
 │   ├── index.ts             ← barrel re-export
 │   ├── cn.ts                ← cn() utility (clsx + tailwind-merge)
@@ -281,164 +286,174 @@ x-components/
 All 122 proposed components (from `components-list.md`) will be built in phases, grouped by category. Each phase has a theme and a convention anchor.
 
 ### Phase A: Typography (11 components)
+
 **Convention anchor:** shadcn/ui typography patterns.
 
-| Component | Convention / Library | Notes |
-|---|---|---|
-| Heading | Custom `cva` variants | h1-h6 with size/weight/letter-spacing |
-| Text | Custom `cva` variants | size, weight, color, as prop |
-| Code | Custom | Inline `<code>` styling |
-| Pre / CodeBlock | Custom | Code block with copy button (lucide-react) |
-| Blockquote | Custom | Styled blockquote with border accent |
-| Kbd | Custom | Keyboard key `<kbd>` styling |
-| List | Custom | Ordered/unordered list utilities |
-| Mark | Custom | Highlighted `<mark>` text |
-| Lead | Custom | Larger leading paragraph text |
-| Small | Custom | Small/caption text variant |
-| Muted | Custom | Muted/de-emphasized text color |
+| Component       | Convention / Library  | Notes                                      |
+| --------------- | --------------------- | ------------------------------------------ |
+| Heading         | Custom `cva` variants | h1-h6 with size/weight/letter-spacing      |
+| Text            | Custom `cva` variants | size, weight, color, as prop               |
+| Code            | Custom                | Inline `<code>` styling                    |
+| Pre / CodeBlock | Custom                | Code block with copy button (lucide-react) |
+| Blockquote      | Custom                | Styled blockquote with border accent       |
+| Kbd             | Custom                | Keyboard key `<kbd>` styling               |
+| List            | Custom                | Ordered/unordered list utilities           |
+| Mark            | Custom                | Highlighted `<mark>` text                  |
+| Lead            | Custom                | Larger leading paragraph text              |
+| Small           | Custom                | Small/caption text variant                 |
+| Muted           | Custom                | Muted/de-emphasized text color             |
 
 ### ✅ Phase B: Hooks Library (29 hooks — COMPLETED)
+
 **Convention anchor:** @react-aria / react-use patterns.
 
 All hooks live in `hooks/` and are re-exported from `hooks/index.ts`.
 
-| Hook | Convention / Library | Notes |
-|---|---|---|
-| useIsMobile | window.matchMedia | Moved from `components/ui/` |
-| useToast | Reducer pattern | Moved from `components/ui/` |
-| useClipboard | navigator.clipboard | Copy with timeout feedback |
-| useClickOutside | Custom ref-based | Detect clicks outside element |
-| useCountdown | Custom | Countdown timer to target date |
-| useDebounce | Custom | Debounce value with delay |
-| useDisclosure | Custom | Open/close/toggle for modals |
-| useDocumentTitle | Custom | Set and restore document title |
-| useEventListener | Custom | Generic typed addEventListener wrapper |
-| useHover | Custom | Detect hover state via ref |
-| useIdle | Custom | Detect user idle state |
-| useInfiniteScroll | IntersectionObserver | Scroll trigger for loading |
-| useInterval | Custom | setInterval with dynamic delay |
-| useIntersectionObserver | IntersectionObserver API | Visibility detection |
-| useIsFirstRender | Custom | Detect initial render |
-| useKeyPress | Custom | Keyboard event listener |
-| useLocalStorage | Custom | localStorage with SSR safety |
-| useLockedBody | Custom | Lock body scroll overflow |
-| useMediaQuery | window.matchMedia | Responsive breakpoints |
-| useOnlineStatus | navigator.onLine | Track online/offline |
-| useOS | navigator.userAgent | Detect OS from user agent |
-| usePagination | Custom | Page range calculation with ellipsis |
-| usePrevious | Custom | Store previous value |
-| useRaf | requestAnimationFrame | RAF callback with delta time |
-| useScrollPosition | Custom | Track scroll X/Y |
-| useSessionStorage | Custom | sessionStorage with SSR safety |
-| useTimeout | Custom | setTimeout with dynamic delay |
-| useToggle | Custom | Boolean toggle with setTrue/setFalse |
-| useWindowSize | Custom | Track window inner dimensions |
+| Hook                    | Convention / Library     | Notes                                  |
+| ----------------------- | ------------------------ | -------------------------------------- |
+| useIsMobile             | window.matchMedia        | Moved from `components/ui/`            |
+| useToast                | Reducer pattern          | Moved from `components/ui/`            |
+| useClipboard            | navigator.clipboard      | Copy with timeout feedback             |
+| useClickOutside         | Custom ref-based         | Detect clicks outside element          |
+| useCountdown            | Custom                   | Countdown timer to target date         |
+| useDebounce             | Custom                   | Debounce value with delay              |
+| useDisclosure           | Custom                   | Open/close/toggle for modals           |
+| useDocumentTitle        | Custom                   | Set and restore document title         |
+| useEventListener        | Custom                   | Generic typed addEventListener wrapper |
+| useHover                | Custom                   | Detect hover state via ref             |
+| useIdle                 | Custom                   | Detect user idle state                 |
+| useInfiniteScroll       | IntersectionObserver     | Scroll trigger for loading             |
+| useInterval             | Custom                   | setInterval with dynamic delay         |
+| useIntersectionObserver | IntersectionObserver API | Visibility detection                   |
+| useIsFirstRender        | Custom                   | Detect initial render                  |
+| useKeyPress             | Custom                   | Keyboard event listener                |
+| useLocalStorage         | Custom                   | localStorage with SSR safety           |
+| useLockedBody           | Custom                   | Lock body scroll overflow              |
+| useMediaQuery           | window.matchMedia        | Responsive breakpoints                 |
+| useOnlineStatus         | navigator.onLine         | Track online/offline                   |
+| useOS                   | navigator.userAgent      | Detect OS from user agent              |
+| usePagination           | Custom                   | Page range calculation with ellipsis   |
+| usePrevious             | Custom                   | Store previous value                   |
+| useRaf                  | requestAnimationFrame    | RAF callback with delta time           |
+| useScrollPosition       | Custom                   | Track scroll X/Y                       |
+| useSessionStorage       | Custom                   | sessionStorage with SSR safety         |
+| useTimeout              | Custom                   | setTimeout with dynamic delay          |
+| useToggle               | Custom                   | Boolean toggle with setTrue/setFalse   |
+| useWindowSize           | Custom                   | Track window inner dimensions          |
 
 ### Phase C: Advanced Forms (10 components)
+
 **Convention anchor:** react-hook-form + Radix integration patterns from existing form system.
 
-| Component | Convention / Library | Notes |
-|---|---|---|
-| AutoComplete | cmdk (already a dep) | Input with filtered suggestions |
-| Combobox | Radix Popover + cmdk | Select with search (like shadcn Command) |
-| MultiSelect | Radix Popover + checkbox group | Select multiple with chips |
-| DatePicker | react-day-picker (already a dep via Calendar) | Single date with popover |
-| DateRangePicker | react-day-picker | Range mode with two inputs |
-| FileUpload | react-dropzone | Drag-and-drop with preview |
-| Dropzone | react-dropzone | Standalone zone variant |
-| Rating | Custom | Star rating with hover states |
-| SearchInput | Custom | Input with search icon + clear |
-| NumberInput | Custom | Stepper with up/down buttons |
+| Component       | Convention / Library                          | Notes                                    |
+| --------------- | --------------------------------------------- | ---------------------------------------- |
+| AutoComplete    | cmdk (already a dep)                          | Input with filtered suggestions          |
+| Combobox        | Radix Popover + cmdk                          | Select with search (like shadcn Command) |
+| MultiSelect     | Radix Popover + checkbox group                | Select multiple with chips               |
+| DatePicker      | react-day-picker (already a dep via Calendar) | Single date with popover                 |
+| DateRangePicker | react-day-picker                              | Range mode with two inputs               |
+| FileUpload      | react-dropzone                                | Drag-and-drop with preview               |
+| Dropzone        | react-dropzone                                | Standalone zone variant                  |
+| Rating          | Custom                                        | Star rating with hover states            |
+| SearchInput     | Custom                                        | Input with search icon + clear           |
+| NumberInput     | Custom                                        | Stepper with up/down buttons             |
 
 ### Phase D: Data Display (10 components)
+
 **Convention anchor:** TanStack Table for DataTable, custom for rest.
 
-| Component | Convention / Library | Notes |
-|---|---|---|
-| DataTable | @tanstack/react-table | Full sort/filter/pagination/select |
-| TreeView | Custom recursive | Collapsible tree |
-| EmptyState | Custom | Icon + message + action slot |
-| Timeline | Custom | Vertical timeline with dates |
-| Stat / StatCard | Custom | Metric card with icon + trend |
-| DescriptionList | Custom | Key-value definition list |
-| AvatarGroup | Custom | Stacked avatars (overlap + count) |
-| StatusDot | Custom | Colored dot indicator |
-| ActivityFeed | Custom | Chronological event list |
-| Image | Custom | Optimized with blur placeholder |
+| Component       | Convention / Library  | Notes                              |
+| --------------- | --------------------- | ---------------------------------- |
+| DataTable       | @tanstack/react-table | Full sort/filter/pagination/select |
+| TreeView        | Custom recursive      | Collapsible tree                   |
+| EmptyState      | Custom                | Icon + message + action slot       |
+| Timeline        | Custom                | Vertical timeline with dates       |
+| Stat / StatCard | Custom                | Metric card with icon + trend      |
+| DescriptionList | Custom                | Key-value definition list          |
+| AvatarGroup     | Custom                | Stacked avatars (overlap + count)  |
+| StatusDot       | Custom                | Colored dot indicator              |
+| ActivityFeed    | Custom                | Chronological event list           |
+| Image           | Custom                | Optimized with blur placeholder    |
 
 ### Phase E: Feedback & Overlay (10 components)
+
 **Convention anchor:** Radix primitives + framer-motion.
 
-| Component | Convention / Library | Notes |
-|---|---|---|
-| Spinner | Custom | SVG spinner with size variants |
-| SpinnerButton | Existing Button + Spinner | Loading state wrapper |
-| ProgressCircular | Custom | SVG circle progress |
-| ProgressSteps | Custom | Step indicator (numbered/phased) |
-| Banner | Custom | Dismissible top banner |
-| Callout | Custom | Inline alert with icon |
-| ConfirmDialog | Radix AlertDialog | Simplified presets |
-| BottomSheet | Custom + framer-motion | Gesture-driven mobile sheet |
-| Tour / Walkthrough | Custom + framer-motion | Step-by-step overlay |
-| NotificationBell | Custom + Popover | Bell + dropdown list |
+| Component          | Convention / Library      | Notes                            |
+| ------------------ | ------------------------- | -------------------------------- |
+| Spinner            | Custom                    | SVG spinner with size variants   |
+| SpinnerButton      | Existing Button + Spinner | Loading state wrapper            |
+| ProgressCircular   | Custom                    | SVG circle progress              |
+| ProgressSteps      | Custom                    | Step indicator (numbered/phased) |
+| Banner             | Custom                    | Dismissible top banner           |
+| Callout            | Custom                    | Inline alert with icon           |
+| ConfirmDialog      | Radix AlertDialog         | Simplified presets               |
+| BottomSheet        | Custom + framer-motion    | Gesture-driven mobile sheet      |
+| Tour / Walkthrough | Custom + framer-motion    | Step-by-step overlay             |
+| NotificationBell   | Custom + Popover          | Bell + dropdown list             |
 
 ### Phase F: Layout & Navigation (12 components)
+
 **Convention anchor:** Radix primitives + shadcn patterns.
 
-| Component | Convention / Library | Notes |
-|---|---|---|
-| Container | Custom | Max-width centered wrapper |
-| Section | Custom | Themed section with title/actions |
-| Flex | Custom | Flexbox utility component |
-| Grid | Custom | Responsive CSS grid |
-| Stack | Custom | Vertical/horizontal spacing |
-| Center | Custom | Flex centering utility |
-| Steps / Stepper | Custom | Multi-step navigation |
-| Navbar / Topbar | Custom | Fixed top bar with slots |
-| TreeView | Radix Collapsible-based | Nested navigation tree |
-| AnchorNav | Custom + IntersectionObserver | Scroll-spy TOC |
-| Pager | Custom | Previous/next navigation |
-| AppShell | Custom | Full app layout (sidebar + topbar + content) |
+| Component       | Convention / Library          | Notes                                        |
+| --------------- | ----------------------------- | -------------------------------------------- |
+| Container       | Custom                        | Max-width centered wrapper                   |
+| Section         | Custom                        | Themed section with title/actions            |
+| Flex            | Custom                        | Flexbox utility component                    |
+| Grid            | Custom                        | Responsive CSS grid                          |
+| Stack           | Custom                        | Vertical/horizontal spacing                  |
+| Center          | Custom                        | Flex centering utility                       |
+| Steps / Stepper | Custom                        | Multi-step navigation                        |
+| Navbar / Topbar | Custom                        | Fixed top bar with slots                     |
+| TreeView        | Radix Collapsible-based       | Nested navigation tree                       |
+| AnchorNav       | Custom + IntersectionObserver | Scroll-spy TOC                               |
+| Pager           | Custom                        | Previous/next navigation                     |
+| AppShell        | Custom                        | Full app layout (sidebar + topbar + content) |
 
 ### Planned: Utils Library (13 exports — COMPLETED)
+
 All utilities live in `utils/` and are re-exported from `utils/index.ts`.
 
-| Utility | Convention / Library | Notes |
-|---|---|---|
-| cn | clsx + tailwind-merge | className utility |
-| formatDate | Intl.DateTimeFormat | Locale-aware date formatting |
-| formatRelativeDate | Custom | Human-readable relative time |
-| formatNumber | Intl.NumberFormat | Locale-aware number formatting |
-| formatCompactNumber | Intl.NumberFormat | Compact notation (1.2K) |
-| formatCurrency | Intl.NumberFormat | Currency formatting |
-| formatPercentage | Custom | Percentage formatting |
-| truncate | Custom | String truncation with ellipsis |
-| slugify | Custom | URL-friendly string conversion |
-| capitalize | Custom | First letter capitalization |
-| pluralize | Custom | Singular/plural word selection |
-| BREAKPOINTS | Constants | Responsive breakpoint values |
-| KEYBOARD_KEYS | Constants | Common keyboard key constants |
+| Utility             | Convention / Library  | Notes                           |
+| ------------------- | --------------------- | ------------------------------- |
+| cn                  | clsx + tailwind-merge | className utility               |
+| formatDate          | Intl.DateTimeFormat   | Locale-aware date formatting    |
+| formatRelativeDate  | Custom                | Human-readable relative time    |
+| formatNumber        | Intl.NumberFormat     | Locale-aware number formatting  |
+| formatCompactNumber | Intl.NumberFormat     | Compact notation (1.2K)         |
+| formatCurrency      | Intl.NumberFormat     | Currency formatting             |
+| formatPercentage    | Custom                | Percentage formatting           |
+| truncate            | Custom                | String truncation with ellipsis |
+| slugify             | Custom                | URL-friendly string conversion  |
+| capitalize          | Custom                | First letter capitalization     |
+| pluralize           | Custom                | Singular/plural word selection  |
+| BREAKPOINTS         | Constants             | Responsive breakpoint values    |
+| KEYBOARD_KEYS       | Constants             | Common keyboard key constants   |
 
 ### Phase G: Data Visualization, Effects & Animation, E-Commerce, Social (12 components)
+
 **Convention anchor:** recharts, framer-motion, custom.
 
-| Component | Convention / Library | Location | Notes |
-|---|---|---|---|
-| Gauge | Custom SVG | `components/ui/` | Circular gauge/speedometer |
-| ProgressRing | Custom SVG | `components/ui/` | Circular progress |
-| Sparkline | recharts | `components/ui/` | Inline mini chart |
-| FadeIn | framer-motion | `components/effects/` | Mount/scroll fade |
-| SlideIn | framer-motion | `components/effects/` | Slide from direction |
-| AnimatedCounter | framer-motion | `components/effects/` | Animated number count |
-| ProductCard | Custom | `components/ui/` | Product display card |
-| StarRating | Custom | `components/ui/` | Interactive star rating |
-| Comment | Custom | `components/ui/` | Comment thread display |
-| ProfileCard | Custom | `components/ui/` | User profile summary |
-| ShareButton | Custom | `components/ui/` | Share with options |
-| Reactions | Custom | `components/ui/` | Emoji reaction bar |
+| Component       | Convention / Library | Location              | Notes                      |
+| --------------- | -------------------- | --------------------- | -------------------------- |
+| Gauge           | Custom SVG           | `components/ui/`      | Circular gauge/speedometer |
+| ProgressRing    | Custom SVG           | `components/ui/`      | Circular progress          |
+| Sparkline       | recharts             | `components/ui/`      | Inline mini chart          |
+| FadeIn          | framer-motion        | `components/effects/` | Mount/scroll fade          |
+| SlideIn         | framer-motion        | `components/effects/` | Slide from direction       |
+| AnimatedCounter | framer-motion        | `components/effects/` | Animated number count      |
+| ProductCard     | Custom               | `components/ui/`      | Product display card       |
+| StarRating      | Custom               | `components/ui/`      | Interactive star rating    |
+| Comment         | Custom               | `components/ui/`      | Comment thread display     |
+| ProfileCard     | Custom               | `components/ui/`      | User profile summary       |
+| ShareButton     | Custom               | `components/ui/`      | Share with options         |
+| Reactions       | Custom               | `components/ui/`      | Emoji reaction bar         |
 
 ### Revision of Existing Code
+
 If during implementation any existing component in `components/ui/` is found to deviate from the conventions in §3, it will be revised to match. This includes:
+
 - `function` declarations → rewrite as arrow functions (`const Comp = () => {}`)
 - Missing `displayName` — add it
 - Missing `React.forwardRef` — wrap it
@@ -447,6 +462,7 @@ If during implementation any existing component in `components/ui/` is found to 
 - Missing `"use client"` when needed — add it
 
 Known files that need revision (use `function` instead of arrow style):
+
 - `badge.tsx` — `function Badge` → `const Badge`
 - `calendar.tsx` — `function Calendar` → `const Calendar`
 - `chart.tsx` — `function useChart` / `function getPayloadConfigFromPayload` → arrow functions
@@ -466,6 +482,7 @@ Known files that need revision (use `function` instead of arrow style):
 **Purpose:** Single source of truth that knows about every component in `components/ui/`.
 
 It will:
+
 1. Statically list all components from `components/ui/`
 2. For each component, store curated metadata:
    - `id` — kebab-case filename
@@ -538,43 +555,49 @@ The registry is manually curated and updated as components are built. This ensur
 - **CTA Button:** "Browse Components →" linking to `/components`
 
 ### 8.3 Stats Bar
+
 "175+ Components · Radix-based · Accessible · Customizable · 12 Categories"
 
 ### 8.4 Category Grid
 
 Each of the 12 categories gets a card with:
+
 - A **Lucide icon** (not an external image) representing the category
 - Category name
 - Component count
 - Links to `/components?category=xxx`
 
 Icon mapping:
-| Category | Lucide Icon |
-|---|---|
-| Typography | `Text` |
-| Forms & Input | `FileInput` |
-| Data Display | `Table` |
-| Feedback & Overlay | `Bell` |
+
+| Category            | Lucide Icon       |
+| ------------------- | ----------------- |
+| Typography          | `Text`            |
+| Forms & Input       | `FileInput`       |
+| Data Display        | `Table`           |
+| Feedback & Overlay  | `Bell`            |
 | Layout & Navigation | `LayoutDashboard` |
-| Data Visualization | `BarChart3` |
-| Effects & Animation | `Sparkles` |
-| E-Commerce | `ShoppingCart` |
-| Social | `Users` |
-| Hooks (utility) | `Code2` |
-| React API Docs | `BookOpen` |
-| Roadmap | `Map` |
+| Data Visualization  | `BarChart3`       |
+| Effects & Animation | `Sparkles`        |
+| E-Commerce          | `ShoppingCart`    |
+| Social              | `Users`           |
+| Hooks (utility)     | `Code2`           |
+| React API Docs      | `BookOpen`        |
+| Roadmap             | `Map`             |
 
 ### 8.5 Feature Highlights
 
 3 cards with decorative illustrations (generated inline SVGs):
+
 - **Accessible** — abstract keyboard/focus SVG pattern
 - **Customizable** — abstract palette/sliders SVG pattern
 - **Fully Typed** — abstract code/brackets SVG pattern
 
 ### 8.6 Quick Start Code Snippet
+
 Inline code block showing how to use `import { Button } from "@/components/ui/button"`.
 
 ### 8.7 Footer
+
 Links to each component category.
 
 ---
@@ -582,6 +605,7 @@ Links to each component category.
 ## 9. Components Page (`/components`)
 
 **Layout (split-pane):**
+
 ```
 ┌──────────────────┬─────────────────────────────────────┐
 │   Left Sidebar    │        Right Content Area           │
@@ -596,6 +620,7 @@ Links to each component category.
 ```
 
 **Sidebar menu-scrollbar:**
+
 - Uses `<ScrollArea>` from `components/ui/scroll-area.tsx`
 - Lists all components from the registry, sorted by category then alphabetically
 - Category headers are sticky within the scroll area
@@ -610,22 +635,25 @@ Links to each component category.
 Each doc page shows:
 
 ### 10.1 Header
+
 - Component name (title case)
 - Category badge
 - Badges: `"use client"` if applicable, `Radix` if it wraps a Radix primitive, `New` if recently added
 
 ### 10.2 Description
+
 - 1-2 sentence description of what the component does
-- Example: *"A modal dialog that interrupts the user with important content and requires a response."*
+- Example: _"A modal dialog that interrupts the user with important content and requires a response."_
 
 ### 10.3 Props Table
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `"default" \| "destructive" \| "outline"` | `"default"` | Visual style variant |
-| `size` | `"default" \| "sm" \| "lg" \| "icon"` | `"default"` | Size of the button |
-| `asChild` | `boolean` | `false` | Change the root element |
-| `className` | `string` | `—` | Additional CSS classes |
-| `children` | `React.ReactNode` | `—` | Content inside the component |
+
+| Prop        | Type                                      | Default     | Description                  |
+| ----------- | ----------------------------------------- | ----------- | ---------------------------- |
+| `variant`   | `"default" \| "destructive" \| "outline"` | `"default"` | Visual style variant         |
+| `size`      | `"default" \| "sm" \| "lg" \| "icon"`     | `"default"` | Size of the button           |
+| `asChild`   | `boolean`                                 | `false`     | Change the root element      |
+| `className` | `string`                                  | `—`         | Additional CSS classes       |
+| `children`  | `React.ReactNode`                         | `—`         | Content inside the component |
 
 Source of truth: manually curated from each component's interface and `cva()` variants.
 
@@ -654,18 +682,22 @@ An interactive **live preview** showing the component rendered in real-time. The
 No external images needed — the component renders live in the browser. For components that require specific data (DataTable, charts), use **mock data fixtures** defined inline within the doc page.
 
 ### 10.5 Usage Example
+
 Bulleted list of real-world scenarios:
+
 - Form submissions (primary action)
 - Cancelling operations (secondary/ghost variant)
 - Danger zone actions (destructive variant)
 
 ### 10.6 Tips
+
 - **Connect Provider:** If the component needs a context provider (e.g., `Tooltip.Provider`, `Toaster`), show exactly where to place it and how.
 - **Accessibility:** Notes about keyboard navigation, focus management, ARIA attributes.
 - **Performance:** When to use `asChild` for composition.
 - **Gotchas:** Common mistakes and how to avoid them.
 
 ### 10.7 Dependencies
+
 List of packages that must be installed to use this component (e.g., `@radix-ui/react-tooltip`, `lucide-react`).
 
 ---
@@ -718,42 +750,53 @@ A dedicated section of the docs site that documents **every React built-in hook 
 Each doc page follows this structure:
 
 #### 11.2.1 Header
+
 - Hook/API name (e.g., `useState`)
 - Category badge: `State`, `Effect`, `Ref`, `Context`, `Performance`, `Other`, `React 19`
-- Short one-line tagline: *"Manage local component state"*
+- Short one-line tagline: _"Manage local component state"_
 
 #### 11.2.2 Signature
+
 TypeScript type signature showing the exact types and generics:
+
 ```tsx
 function useState<S>(initialState: S | (() => S)): [S, Dispatch<SetStateAction<S>>]
 ```
 
 #### 11.2.3 Description
+
 Clear 2-3 sentence explanation of what the hook does, when to reach for it, and common pitfalls.
 
 #### 11.2.4 Parameters Table
+
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --------- | ---- | ------- | ----------- |
 
 #### 11.2.5 Returns Table
+
 | Return | Type | Description |
-|---|---|---|
+| ------ | ---- | ----------- |
 
 #### 11.2.6 Basic Usage
+
 Simple, minimal example showing the hook in action:
+
 ```tsx
 const [count, setCount] = useState(0)
-return <button onClick={() => setCount(c => c + 1)}>{count}</button>
+return <button onClick={() => setCount((c) => c + 1)}>{count}</button>
 ```
 
 #### 11.2.7 Interactive Simulation
+
 A live simulation using `async/await` to demonstrate the hook's behavior with visual feedback:
+
 - **State changes are animated** — see each re-render with timing
 - **Async workflows** — simulated API calls, timers, and side effects are shown with delays
 - **State timeline** — a visual log of state transitions over time
 - **Console-like output** — see `console.log` equivalent messages as they fire
 
 For example, for `useEffect`:
+
 ```tsx
 // Simulation: component mounts, fetches data, shows loading state
 function Simulation() {
@@ -763,14 +806,16 @@ function Simulation() {
   useEffect(() => {
     let cancelled = false
     const fetch = async () => {
-      await new Promise(r => setTimeout(r, 2000)) // simulated delay
+      await new Promise((r) => setTimeout(r, 2000)) // simulated delay
       if (!cancelled) {
         setData("Loaded after 2s")
         setLoading(false)
       }
     }
     fetch()
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   return <div>{loading ? "⏳ Loading..." : `✅ ${data}`}</div>
@@ -784,7 +829,7 @@ Each hook doc includes **at least two concrete, runnable examples** grounded in 
 Example for `useState`:
 
 **Scenario 1: Toggle a settings panel**
-*Problem:* A dashboard has a collapsible filters panel. Clicking "Filters" should open it; clicking again or pressing Escape should close it. The panel's open/closed state must be tracked locally — no global store needed.
+_Problem:_ A dashboard has a collapsible filters panel. Clicking "Filters" should open it; clicking again or pressing Escape should close it. The panel's open/closed state must be tracked locally — no global store needed.
 
 ```tsx
 function FilterPanel() {
@@ -801,7 +846,7 @@ function FilterPanel() {
 
   return (
     <div>
-      <button onClick={() => setIsOpen(prev => !prev)}>
+      <button onClick={() => setIsOpen((prev) => !prev)}>
         {isOpen ? "Hide Filters" : "Show Filters"}
       </button>
       {isOpen && <aside className="filters">{/* filter controls */}</aside>}
@@ -809,10 +854,11 @@ function FilterPanel() {
   )
 }
 ```
-*Walkthrough:* `isOpen` starts `false`. Click sets it to `true`, the `useEffect` registers the Escape listener, and the panel renders. Pressing Escape triggers `setIsOpen(false)`, the cleanup removes the listener, and the panel unmounts.
+
+_Walkthrough:_ `isOpen` starts `false`. Click sets it to `true`, the `useEffect` registers the Escape listener, and the panel renders. Pressing Escape triggers `setIsOpen(false)`, the cleanup removes the listener, and the panel unmounts.
 
 **Scenario 2: Multi-step form wizard step index**
-*Problem:* A checkout wizard has 4 steps (Cart → Shipping → Payment → Confirmation). The active step index must persist across re-renders but reset when the user navigates away.
+_Problem:_ A checkout wizard has 4 steps (Cart → Shipping → Payment → Confirmation). The active step index must persist across re-renders but reset when the user navigates away.
 
 ```tsx
 const STEP_COUNT = 4
@@ -826,34 +872,50 @@ function CheckoutWizard() {
   return (
     <div>
       <StepIndicator current={step} total={STEP_COUNT} />
-      {step === 0 && <CartStep onComplete={() => setStep(s => s + 1)} />}
-      {step === 1 && <ShippingStep onBack={() => setStep(s => s - 1)} onComplete={() => setStep(s => s + 1)} />}
-      {step === 2 && <PaymentStep onBack={() => setStep(s => s - 1)} onComplete={() => setStep(s => s + 1)} />}
+      {step === 0 && <CartStep onComplete={() => setStep((s) => s + 1)} />}
+      {step === 1 && (
+        <ShippingStep
+          onBack={() => setStep((s) => s - 1)}
+          onComplete={() => setStep((s) => s + 1)}
+        />
+      )}
+      {step === 2 && (
+        <PaymentStep
+          onBack={() => setStep((s) => s - 1)}
+          onComplete={() => setStep((s) => s + 1)}
+        />
+      )}
       {step === 3 && <ConfirmationStep />}
       <div className="flex justify-between">
-        <button disabled={!canGoPrev} onClick={() => setStep(s => s - 1)}>Back</button>
-        <button disabled={!canGoNext} onClick={() => setStep(s => s + 1)}>Next</button>
+        <button disabled={!canGoPrev} onClick={() => setStep((s) => s - 1)}>
+          Back
+        </button>
+        <button disabled={!canGoNext} onClick={() => setStep((s) => s + 1)}>
+          Next
+        </button>
       </div>
     </div>
   )
 }
 ```
-*Walkthrough:* `step` starts at `0` (Cart). Each "Next" increments it via the functional updater `s => s + 1`, which is safe even in strict mode (double-invocation). Conditional rendering shows only the active step's component. The "Back"/"Next" buttons are disabled at boundaries.
+
+_Walkthrough:_ `step` starts at `0` (Cart). Each "Next" increments it via the functional updater `s => s + 1`, which is safe even in strict mode (double-invocation). Conditional rendering shows only the active step's component. The "Back"/"Next" buttons are disabled at boundaries.
 
 #### 11.2.9 Why This Hook vs Alternatives
 
 A direct comparison table followed by a short recommendation paragraph. This helps the reader decide **when** to reach for this hook vs something else.
 
 ```markdown
-| Instead of …          | … use useState when …                              | … prefer the alternative when …                    |
-|------------------------|----------------------------------------------------|----------------------------------------------------|
-| `useReducer`          | State is a single primitive or simple object       | State logic involves multiple sub-values or complex transitions |
-| `useRef`              | The value drives the UI and should trigger renders | The value should persist without causing re-renders |
-| External store (Zustand/Redux) | State is local to one component or its subtree | State must be shared across many distant components |
-| Class `this.setState` | You're writing a functional component              | You're maintaining a legacy class component        |
+| Instead of …                   | … use useState when …                              | … prefer the alternative when …                                 |
+| ------------------------------ | -------------------------------------------------- | --------------------------------------------------------------- |
+| `useReducer`                   | State is a single primitive or simple object       | State logic involves multiple sub-values or complex transitions |
+| `useRef`                       | The value drives the UI and should trigger renders | The value should persist without causing re-renders             |
+| External store (Zustand/Redux) | State is local to one component or its subtree     | State must be shared across many distant components             |
+| Class `this.setState`          | You're writing a functional component              | You're maintaining a legacy class component                     |
 ```
 
 **Recommendation paragraph example for `useState`:**
+
 > Prefer `useState` as the default choice for any local component state. It is the simplest primitive React offers. Only graduate to `useReducer` when you have multiple state fields that change together (e.g., form state with `dirty`, `touched`, `values`), or when state transitions are complex enough that a reducer makes them testable. Use `useRef` instead when you need a mutable value that should never trigger a re-render (e.g., animation frame IDs, timer handles).
 
 #### 11.2.10 Concrete Example: `useRef`
@@ -861,7 +923,7 @@ A direct comparison table followed by a short recommendation paragraph. This hel
 Full scenario-driven example for `useRef`:
 
 **Scenario 1: Auto-focus search input on page load**
-*Problem:* When a search page mounts, the cursor should immediately appear in the search input without the user clicking it first.
+_Problem:_ When a search page mounts, the cursor should immediately appear in the search input without the user clicking it first.
 
 ```tsx
 function SearchPage() {
@@ -878,10 +940,11 @@ function SearchPage() {
   )
 }
 ```
-*Walkthrough:* `useRef(null)` creates a ref object persisted across renders. Attaching it as a `ref` on `<input>` populates `inputRef.current` with the DOM node after mount. The `useEffect` (empty deps, runs once) calls `.focus()` on it. No re-render is needed — ref mutations are invisible to React's render cycle.
+
+_Walkthrough:_ `useRef(null)` creates a ref object persisted across renders. Attaching it as a `ref` on `<input>` populates `inputRef.current` with the DOM node after mount. The `useEffect` (empty deps, runs once) calls `.focus()` on it. No re-render is needed — ref mutations are invisible to React's render cycle.
 
 **Scenario 2: Track previous count value**
-*Problem:* A counter component needs to display both the current count and what it was before the last increment/decrement.
+_Problem:_ A counter component needs to display both the current count and what it was before the last increment/decrement.
 
 ```tsx
 function Counter() {
@@ -898,35 +961,40 @@ function Counter() {
     <div>
       <p>Now: {count}</p>
       <p>Before: {prevCount}</p>
-      <button onClick={() => setCount(c => c + 1)}>+1</button>
+      <button onClick={() => setCount((c) => c + 1)}>+1</button>
     </div>
   )
 }
 ```
-*Walkthrough:* `prevCountRef` stores the previous value. Each render reads `prevCountRef.current` before the `useEffect` updates it to the current `count`. This gives us the "old" value during render and updates it after commit. This pattern is simpler than a custom `usePrevious` hook — and demonstrates why refs are the tool for values that bridge render cycles.
+
+_Walkthrough:_ `prevCountRef` stores the previous value. Each render reads `prevCountRef.current` before the `useEffect` updates it to the current `count`. This gives us the "old" value during render and updates it after commit. This pattern is simpler than a custom `usePrevious` hook — and demonstrates why refs are the tool for values that bridge render cycles.
 
 **Comparison: `useRef` vs `useState` vs `useMemo`**
 
-| Instead of … | … use `useRef` when … | … prefer the alternative when … |
-|---|---|---|
-| `useState` | You need to persist a value across renders without triggering a re-render (timer IDs, DOM refs) | The value directly affects what the user sees and should trigger a re-render on change |
-| `useMemo` | You need a stable identity (e.g., a callback or object) that doesn't reset each render | You need to cache an expensive computation result, not just identity |
-| Module-level variable | The value belongs to a specific component instance, not the module | The value is truly global and shared across all instances |
+| Instead of …          | … use `useRef` when …                                                                           | … prefer the alternative when …                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `useState`            | You need to persist a value across renders without triggering a re-render (timer IDs, DOM refs) | The value directly affects what the user sees and should trigger a re-render on change |
+| `useMemo`             | You need a stable identity (e.g., a callback or object) that doesn't reset each render          | You need to cache an expensive computation result, not just identity                   |
+| Module-level variable | The value belongs to a specific component instance, not the module                              | The value is truly global and shared across all instances                              |
 
 **Recommendation:** Use `useRef` whenever you need to "remember" something without causing a re-render. The most common use case is DOM element access, but it also shines for holding interval IDs, animation frame handles, or any mutable value that bridges the gap between renders. Do **not** use it as a hidden state mechanism — if a value change should update the UI, it belongs in `useState`.
 
 #### 11.2.11 Common Patterns
+
 3-5 bullet points showing real-world usage patterns with code snippets:
+
 - **Counter** — increment/decrement/reset
 - **Form state** — object state with spread
 - **Lazy initialization** — expensive computation
 
 #### 11.2.12 Pitfalls & Tips
+
 - Stale closures — how to avoid them
 - Batching — when does React batch updates
 - Infinite loops — common causes in useEffect
 
 #### 11.2.13 Related APIs
+
 Links to related hooks and APIs (e.g., `useReducer` for complex state, `useRef` for mutable values).
 
 ### 11.3 Data Source: `src/docs/react-basics/react-data.ts`
@@ -935,35 +1003,35 @@ A curated metadata file similar to `component-data.ts` but for React built-ins:
 
 ```ts
 interface Scenario {
-  title: string          // e.g. "Toggle a settings panel"
-  problem: string        // One-sentence problem description
-  code: string           // Runnable code snippet
-  walkthrough: string    // Step-by-step explanation of what happens
+  title: string // e.g. "Toggle a settings panel"
+  problem: string // One-sentence problem description
+  code: string // Runnable code snippet
+  walkthrough: string // Step-by-step explanation of what happens
 }
 
 interface Alternative {
-  insteadOf: string      // Hook/pattern to avoid using, e.g. "useReducer"
-  useWhen: string        // Condition for using this hook
-  preferWhen: string     // Condition for using the alternative instead
+  insteadOf: string // Hook/pattern to avoid using, e.g. "useReducer"
+  useWhen: string // Condition for using this hook
+  preferWhen: string // Condition for using the alternative instead
 }
 
 interface ReactHookData {
-  id: string             // kebab-case e.g. "use-state"
-  name: string           // e.g. "useState"
+  id: string // kebab-case e.g. "use-state"
+  name: string // e.g. "useState"
   category: "state" | "effect" | "ref" | "context" | "performance" | "other" | "react-19"
   description: string
-  since: string          // e.g. "React 16.8"
-  signature: string      // TypeScript type signature
+  since: string // e.g. "React 16.8"
+  signature: string // TypeScript type signature
   params: Array<{ name: string; type: string; default?: string; description: string }>
   returns: Array<{ name: string; type: string; description: string }>
-  usage: string          // Code string
-  simulation: string     // Code string for interactive simulation
-  scenarios: Scenario[]  // 2+ real-world scenarios with code and walkthrough
-  alternatives: Alternative[]  // Comparison table: when to use this vs alternatives
+  usage: string // Code string
+  simulation: string // Code string for interactive simulation
+  scenarios: Scenario[] // 2+ real-world scenarios with code and walkthrough
+  alternatives: Alternative[] // Comparison table: when to use this vs alternatives
   recommendation: string // Short paragraph advising when to reach for this hook
   patterns: Array<{ title: string; code: string }>
   tips: Array<{ title: string; body: string }>
-  related: string[]      // IDs of related hooks/APIs
+  related: string[] // IDs of related hooks/APIs
 }
 ```
 
@@ -992,18 +1060,18 @@ Each tier has a distinct background color and label. Nodes within a tier are lai
 
 ### 12.2 Node Categories & Colors
 
-| Category | Color | Description |
-|---|---|---|
-| Internet | `#2563eb` blue | Foundation web concepts |
-| HTML | `#e9730f` orange | Markup and structure |
-| CSS | `#7c3aed` violet | Styling and layout |
-| JavaScript | `#ca8a04` amber | Core language |
-| Version Control | `#059669` emerald | Git and collaboration |
-| Framework | `#dc2626` red | Frontend frameworks |
-| Testing | `#0891b2` cyan | Testing strategies |
-| Web APIs | `#4f46e5` indigo | Browser and network APIs |
-| Build & Deploy | `#be185d` pink | Tooling and deployment |
-| Advanced | `#65a30d` lime | Performance, security, architecture |
+| Category        | Color             | Description                         |
+| --------------- | ----------------- | ----------------------------------- |
+| Internet        | `#2563eb` blue    | Foundation web concepts             |
+| HTML            | `#e9730f` orange  | Markup and structure                |
+| CSS             | `#7c3aed` violet  | Styling and layout                  |
+| JavaScript      | `#ca8a04` amber   | Core language                       |
+| Version Control | `#059669` emerald | Git and collaboration               |
+| Framework       | `#dc2626` red     | Frontend frameworks                 |
+| Testing         | `#0891b2` cyan    | Testing strategies                  |
+| Web APIs        | `#4f46e5` indigo  | Browser and network APIs            |
+| Build & Deploy  | `#be185d` pink    | Tooling and deployment              |
+| Advanced        | `#65a30d` lime    | Performance, security, architecture |
 
 ### 12.3 Data Source: `src/docs/roadmap/nodes.ts`
 
@@ -1020,7 +1088,7 @@ interface RoadmapNode {
     isCompleted?: boolean
     isActive?: boolean
   }
-  parentId?: string      // for child topics under a category header
+  parentId?: string // for child topics under a category header
   style?: object
 }
 ```
@@ -1030,8 +1098,8 @@ interface RoadmapNode {
 ```ts
 interface RoadmapEdge {
   id: string
-  source: string           // prerequisite node id
-  target: string           // dependent node id
+  source: string // prerequisite node id
+  target: string // dependent node id
   type?: "smoothstep" | "default"
   animated?: boolean
   style?: object
@@ -1046,14 +1114,14 @@ Full metadata for every node including extended descriptions, external links, es
 interface RoadmapNodeData {
   id: string
   title: string
-  shortDescription: string     // Displayed in the node
-  description: string          // Full description in the drawer
+  shortDescription: string // Displayed in the node
+  description: string // Full description in the drawer
   category: string
   tier: number
-  estimatedTime?: string       // e.g. "2-3 days"
+  estimatedTime?: string // e.g. "2-3 days"
   resources: { label: string; url: string }[]
-  prerequisites: string[]      // Node IDs that should be completed first
-  relatedTopics: string[]      // Node IDs of related topics
+  prerequisites: string[] // Node IDs that should be completed first
+  relatedTopics: string[] // Node IDs of related topics
 }
 ```
 
@@ -1133,6 +1201,7 @@ All pages import from their respective registry files.
 Use Tailwind CSS v4's `@theme` directive (CSS-based configuration) to define a semantic color palette. All colors are defined as CSS custom properties in a single `src/globals.css` file, making them trivial to change later.
 
 **Key principles:**
+
 - **Semantic tokens** — colors are named by their role (`primary`, `secondary`, `background`, `foreground`, `muted`, `border`, etc.), not by their visual value
 - **Single source of truth** — all color tokens live in `src/globals.css`; components never reference raw hex values
 - **Dark mode via class strategy** — a `.dark` class on `<html>` toggles all tokens; persisted via `useLocalStorage`
@@ -1289,33 +1358,33 @@ Use Tailwind CSS v4's `@theme` directive (CSS-based configuration) to define a s
 
 ### 14.3 Semantic Token Reference
 
-| Token | Light Value | Dark Value | Usage |
-|---|---|---|---|
-| `--background` | `#ffffff` | `#0a0a0a` | Page background |
-| `--foreground` | `#0a0a0a` | `#fafafa` | Default text color |
-| `--card` | `#ffffff` | `#0a0a0a` | Card/surface background |
-| `--card-foreground` | `#0a0a0a` | `#fafafa` | Card text color |
-| `--popover` | `#ffffff` | `#0a0a0a` | Dropdown/tooltip background |
-| `--popover-foreground` | `#0a0a0a` | `#fafafa` | Popover text |
-| `--primary` | `#2563eb` | `#fafafa` | Primary buttons, links, active states |
-| `--primary-foreground` | `#fafafa` | `#171717` | Text on primary backgrounds |
-| `--secondary` | `#f1f5f9` | `#1e293b` | Secondary surfaces, badges |
-| `--secondary-foreground` | `#0f172a` | `#f1f5f9` | Text on secondary backgrounds |
-| `--muted` | `#f1f5f9` | `#1e293b` | Muted backgrounds (code blocks, inputs) |
-| `--muted-foreground` | `#64748b` | `#94a3b8` | De-emphasized text |
-| `--accent` | `#f1f5f9` | `#1e293b` | Hover states, highlighted items |
-| `--accent-foreground` | `#0f172a` | `#f1f5f9` | Text on accent backgrounds |
-| `--destructive` | `#ef4444` | `#7f1d1d` | Delete/danger actions |
-| `--destructive-foreground` | `#fafafa` | `#fafafa` | Text on destructive backgrounds |
-| `--border` | `#e2e8f0` | `#334155` | Borders, dividers, separators |
-| `--input` | `#e2e8f0` | `#334155` | Input field borders |
-| `--ring` | `#3b82f6` | `#d4d4d4` | Focus ring outlines |
-| `--success` | `#22c55e` | `#14532d` | Success states, confirmations |
-| `--warning` | `#f59e0b` | `#78350f` | Warning states, alerts |
-| `--info` | `#06b6d4` | `#164e63` | Info notices |
-| `--sidebar-background` | `#f8fafc` | `#0f172a` | Sidebar background |
-| `--sidebar-foreground` | `#0f172a` | `#f1f5f9` | Sidebar text |
-| `--sidebar-accent` | `#e2e8f0` | `#334155` | Sidebar hover/active |
+| Token                      | Light Value | Dark Value | Usage                                   |
+| -------------------------- | ----------- | ---------- | --------------------------------------- |
+| `--background`             | `#ffffff`   | `#0a0a0a`  | Page background                         |
+| `--foreground`             | `#0a0a0a`   | `#fafafa`  | Default text color                      |
+| `--card`                   | `#ffffff`   | `#0a0a0a`  | Card/surface background                 |
+| `--card-foreground`        | `#0a0a0a`   | `#fafafa`  | Card text color                         |
+| `--popover`                | `#ffffff`   | `#0a0a0a`  | Dropdown/tooltip background             |
+| `--popover-foreground`     | `#0a0a0a`   | `#fafafa`  | Popover text                            |
+| `--primary`                | `#2563eb`   | `#fafafa`  | Primary buttons, links, active states   |
+| `--primary-foreground`     | `#fafafa`   | `#171717`  | Text on primary backgrounds             |
+| `--secondary`              | `#f1f5f9`   | `#1e293b`  | Secondary surfaces, badges              |
+| `--secondary-foreground`   | `#0f172a`   | `#f1f5f9`  | Text on secondary backgrounds           |
+| `--muted`                  | `#f1f5f9`   | `#1e293b`  | Muted backgrounds (code blocks, inputs) |
+| `--muted-foreground`       | `#64748b`   | `#94a3b8`  | De-emphasized text                      |
+| `--accent`                 | `#f1f5f9`   | `#1e293b`  | Hover states, highlighted items         |
+| `--accent-foreground`      | `#0f172a`   | `#f1f5f9`  | Text on accent backgrounds              |
+| `--destructive`            | `#ef4444`   | `#7f1d1d`  | Delete/danger actions                   |
+| `--destructive-foreground` | `#fafafa`   | `#fafafa`  | Text on destructive backgrounds         |
+| `--border`                 | `#e2e8f0`   | `#334155`  | Borders, dividers, separators           |
+| `--input`                  | `#e2e8f0`   | `#334155`  | Input field borders                     |
+| `--ring`                   | `#3b82f6`   | `#d4d4d4`  | Focus ring outlines                     |
+| `--success`                | `#22c55e`   | `#14532d`  | Success states, confirmations           |
+| `--warning`                | `#f59e0b`   | `#78350f`  | Warning states, alerts                  |
+| `--info`                   | `#06b6d4`   | `#164e63`  | Info notices                            |
+| `--sidebar-background`     | `#f8fafc`   | `#0f172a`  | Sidebar background                      |
+| `--sidebar-foreground`     | `#0f172a`   | `#f1f5f9`  | Sidebar text                            |
+| `--sidebar-accent`         | `#e2e8f0`   | `#334155`  | Sidebar hover/active                    |
 
 ### 14.4 Usage in Components
 
@@ -1330,6 +1399,7 @@ All components use the tokens via Tailwind utility classes. No raw hex values an
 ```
 
 Tailwind v4 maps CSS variables to utility classes automatically:
+
 - `bg-background` → background color
 - `text-foreground` → text color
 - `border-border` → border color
@@ -1377,18 +1447,18 @@ Each component follows the same pattern to ensure visual consistency:
 
 The roadmap node colors use dedicated `--color-roadmap-*` tokens mapped in the `@theme` block. Each node category gets a distinct hue:
 
-| Category | Token | Light Color |
-|---|---|---|
-| Internet | `var(--color-roadmap-internet)` | `#2563eb` |
-| HTML | `var(--color-roadmap-html)` | `#e9730f` |
-| CSS | `var(--color-roadmap-css)` | `#7c3aed` |
-| JavaScript | `var(--color-roadmap-javascript)` | `#ca8a04` |
-| Version Control | `var(--color-roadmap-git)` | `#059669` |
-| Framework | `var(--color-roadmap-framework)` | `#dc2626` |
-| Testing | `var(--color-roadmap-testing)` | `#0891b2` |
-| Web APIs | `var(--color-roadmap-api)` | `#4f46e5` |
-| Build & Deploy | `var(--color-roadmap-deploy)` | `#be185d` |
-| Advanced | `var(--color-roadmap-advanced)` | `#65a30d` |
+| Category        | Token                             | Light Color |
+| --------------- | --------------------------------- | ----------- |
+| Internet        | `var(--color-roadmap-internet)`   | `#2563eb`   |
+| HTML            | `var(--color-roadmap-html)`       | `#e9730f`   |
+| CSS             | `var(--color-roadmap-css)`        | `#7c3aed`   |
+| JavaScript      | `var(--color-roadmap-javascript)` | `#ca8a04`   |
+| Version Control | `var(--color-roadmap-git)`        | `#059669`   |
+| Framework       | `var(--color-roadmap-framework)`  | `#dc2626`   |
+| Testing         | `var(--color-roadmap-testing)`    | `#0891b2`   |
+| Web APIs        | `var(--color-roadmap-api)`        | `#4f46e5`   |
+| Build & Deploy  | `var(--color-roadmap-deploy)`     | `#be185d`   |
+| Advanced        | `var(--color-roadmap-advanced)`   | `#65a30d`   |
 
 ---
 
@@ -1449,9 +1519,24 @@ const BASE_URL = "https://x-components.vercel.app"
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: "2026-07-02", changeFrequency: "weekly", priority: 1.0 },
-    { url: `${BASE_URL}/components`, lastModified: "2026-07-02", changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE_URL}/react-basics`, lastModified: "2026-07-02", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/roadmap`, lastModified: "2026-07-02", changeFrequency: "monthly", priority: 0.7 },
+    {
+      url: `${BASE_URL}/components`,
+      lastModified: "2026-07-02",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/react-basics`,
+      lastModified: "2026-07-02",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/roadmap`,
+      lastModified: "2026-07-02",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ]
 
   const componentPages: MetadataRoute.Sitemap = componentRegistry.map((c) => ({
@@ -1481,10 +1566,12 @@ const DEFAULT_OG_IMAGE = "/og-image-default.png"
 export function homeMetadata(): Metadata {
   return {
     title: `${SITE_NAME} — Production-Ready React Components`,
-    description: "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS. Accessible, customizable, and fully typed.",
+    description:
+      "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS. Accessible, customizable, and fully typed.",
     openGraph: {
       title: `${SITE_NAME} — Production-Ready React Components`,
-      description: "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
+      description:
+        "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
       url: SITE_URL,
       siteName: SITE_NAME,
       images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
@@ -1494,7 +1581,8 @@ export function homeMetadata(): Metadata {
     twitter: {
       card: "summary_large_image",
       title: `${SITE_NAME} — Production-Ready React Components`,
-      description: "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
+      description:
+        "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
       images: [DEFAULT_OG_IMAGE],
     },
   }
@@ -1503,10 +1591,12 @@ export function homeMetadata(): Metadata {
 export function componentsMetadata(): Metadata {
   return {
     title: `Components — ${SITE_NAME}`,
-    description: "Browse all 175+ UI components. Search by name, filter by category, view props, usage, and examples.",
+    description:
+      "Browse all 175+ UI components. Search by name, filter by category, view props, usage, and examples.",
     openGraph: {
       title: `Components — ${SITE_NAME}`,
-      description: "Browse all 175+ UI components. Search by name, filter by category, view props, usage, and examples.",
+      description:
+        "Browse all 175+ UI components. Search by name, filter by category, view props, usage, and examples.",
       images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
     },
   }
@@ -1539,7 +1629,8 @@ export function componentMetadata(id: string, name: string): Metadata {
 export function reactBasicsMetadata(): Metadata {
   return {
     title: `React API & Patterns — ${SITE_NAME}`,
-    description: "Documentation for every React built-in hook and API with interactive async simulations. Learn useState, useEffect, useRef, Suspense, and more.",
+    description:
+      "Documentation for every React built-in hook and API with interactive async simulations. Learn useState, useEffect, useRef, Suspense, and more.",
   }
 }
 
@@ -1556,7 +1647,8 @@ export function hookMetadata(name: string): Metadata {
 export function roadmapMetadata(): Metadata {
   return {
     title: `Frontend Roadmap — ${SITE_NAME}`,
-    description: "An interactive frontend learning roadmap built with React Flow. 8 tiers from Internet basics to advanced topics. Track your progress.",
+    description:
+      "An interactive frontend learning roadmap built with React Flow. 8 tiers from Internet basics to advanced topics. Track your progress.",
   }
 }
 ```
@@ -1647,7 +1739,8 @@ export const metadata: Metadata = {
     default: "x-components — Production-Ready React Components",
     template: "%s — x-components",
   },
-  description: "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
+  description:
+    "A collection of 175+ production-ready React components built with shadcn/ui, Radix Primitives, and Tailwind CSS.",
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -1662,9 +1755,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased`}>
-        {children}
-      </body>
+      <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
     </html>
   )
 }
@@ -1686,6 +1777,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ### 15.10 Built-in SSR Advantage
 
 Unlike the previous Vite SPA approach where crawlers needed JS execution to see metadata, Next.js renders all metadata server-side. This means:
+
 - Google, Bing, and other crawlers see complete `<head>` on every page load
 - Social media crawlers (Facebook, Twitter, Slack) get correct OG tags on first request
 - No FOUC (flash of unstyled content) or meta tag flickering
@@ -1726,6 +1818,7 @@ function Parent() {
 ```
 
 Components that qualify:
+
 - **Roadmap** — `@xyflow/react` bundle (~150 KB gzipped) — already auto-split by route
 - **React Basics simulations** — async demo components with `framer-motion`
 - **Code syntax highlighting** — highlight.js / shiki can be heavy
@@ -1755,16 +1848,16 @@ The docs site minimizes external image dependencies. Most visuals are **inline S
 
 #### 16.3.1 Image Inventory
 
-| Location | Image | Type | Source | Format | Max Size |
-|---|---|---|---|---|---|
-| Hero background | Abstract geometric pattern | Inline SVG | Hand-coded (repeating triangles/circles + gradient overlay) | SVG | — |
-| Feature cards (3) | Abstract illustrations | Inline SVG | Hand-coded (keyboard icon, palette icon, brackets icon) | SVG | < 1 KB each |
-| Category grid | Category icons | Lucide React icons | Imported from `lucide-react` package | SVG (component) | — |
-| Component previews | Live component rendering | N/A | Rendered live in-browser (dogfooding) | N/A | — |
-| `public/favicon.ico` | Favicon (multi-size) | Raster | Generated via `favicon-generator.org` or `realfavicongenerator.net` | ICO | < 15 KB |
-| `public/apple-touch-icon.png` | iOS bookmark icon | Raster | Generated alongside favicon | PNG | < 50 KB |
-| `public/og-image-default.png` | OpenGraph social card | Raster | **Option A:** Generated via `@vercel/og` or `satori` (HTML→PNG at build time) — recommended. **Option B:** Designed in Figma/Canva and exported at 1200×630 px. | PNG | < 100 KB |
-| Component screenshots (optional) | Visual preview of rendered components | Screenshot | Puppeteer/Playwright script that renders each component and captures a 800×600 PNG during build | WebP (in `public/screenshots/`) | < 50 KB each |
+| Location                         | Image                                 | Type               | Source                                                                                                                                                          | Format                          | Max Size     |
+| -------------------------------- | ------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------ |
+| Hero background                  | Abstract geometric pattern            | Inline SVG         | Hand-coded (repeating triangles/circles + gradient overlay)                                                                                                     | SVG                             | —            |
+| Feature cards (3)                | Abstract illustrations                | Inline SVG         | Hand-coded (keyboard icon, palette icon, brackets icon)                                                                                                         | SVG                             | < 1 KB each  |
+| Category grid                    | Category icons                        | Lucide React icons | Imported from `lucide-react` package                                                                                                                            | SVG (component)                 | —            |
+| Component previews               | Live component rendering              | N/A                | Rendered live in-browser (dogfooding)                                                                                                                           | N/A                             | —            |
+| `public/favicon.ico`             | Favicon (multi-size)                  | Raster             | Generated via `favicon-generator.org` or `realfavicongenerator.net`                                                                                             | ICO                             | < 15 KB      |
+| `public/apple-touch-icon.png`    | iOS bookmark icon                     | Raster             | Generated alongside favicon                                                                                                                                     | PNG                             | < 50 KB      |
+| `public/og-image-default.png`    | OpenGraph social card                 | Raster             | **Option A:** Generated via `@vercel/og` or `satori` (HTML→PNG at build time) — recommended. **Option B:** Designed in Figma/Canva and exported at 1200×630 px. | PNG                             | < 100 KB     |
+| Component screenshots (optional) | Visual preview of rendered components | Screenshot         | Puppeteer/Playwright script that renders each component and captures a 800×600 PNG during build                                                                 | WebP (in `public/screenshots/`) | < 50 KB each |
 
 #### 16.3.2 OG Image Generation (Recommended: `@vercel/og` / `satori`)
 
@@ -1800,7 +1893,7 @@ For social sharing of individual component pages, capture screenshots during bui
 // scripts/capture-screenshots.ts
 import puppeteer from "puppeteer"
 
-const COMPONENTS = ["button", "dialog", "card", /* ... */]
+const COMPONENTS = ["button", "dialog", "card" /* ... */]
 
 async function capture() {
   const browser = await puppeteer.launch()
@@ -1818,13 +1911,13 @@ This is **optional** — add only if SEO teams request per-component social card
 
 #### 16.3.4 Optimization Rules
 
-| Asset Type | Optimization |
-|---|---|
-| Inline SVGs | Minified (svgo/strip `xmlns`, `fill-rule`, unused groups) |
-| PNG (OG image) | Compressed with `pngquant` or Squoosh (< 100 KB target) |
-| WebP (screenshots) | Quality 80, lossy |
-| Favicon ICO | Include 16×16, 32×32, 48×48 frames |
-| All images | Lazy-loaded (`loading="lazy"`) except OG image and favicon |
+| Asset Type         | Optimization                                               |
+| ------------------ | ---------------------------------------------------------- |
+| Inline SVGs        | Minified (svgo/strip `xmlns`, `fill-rule`, unused groups)  |
+| PNG (OG image)     | Compressed with `pngquant` or Squoosh (< 100 KB target)    |
+| WebP (screenshots) | Quality 80, lossy                                          |
+| Favicon ICO        | Include 16×16, 32×32, 48×48 frames                         |
+| All images         | Lazy-loaded (`loading="lazy"`) except OG image and favicon |
 
 No production images are loaded from external CDNs. All assets are self-hosted in `public/`.
 
@@ -1893,27 +1986,27 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-| Optimization | Implementation |
-|---|---|
-| Minification | SWC (Next.js default, Rust-based, fastest JS minifier) |
-| Tree-shaking | Automatic via SWC + package.json `sideEffects` |
-| Route splitting | Automatic per `src/app/*/page.tsx` (no manual config) |
-| Source maps | Disabled in production (`productionBrowserSourceMaps: false`) |
-| Preload hints | Automatic for critical assets (fonts, above-fold images) |
+| Optimization    | Implementation                                                |
+| --------------- | ------------------------------------------------------------- |
+| Minification    | SWC (Next.js default, Rust-based, fastest JS minifier)        |
+| Tree-shaking    | Automatic via SWC + package.json `sideEffects`                |
+| Route splitting | Automatic per `src/app/*/page.tsx` (no manual config)         |
+| Source maps     | Disabled in production (`productionBrowserSourceMaps: false`) |
+| Preload hints   | Automatic for critical assets (fonts, above-fold images)      |
 
 ### 16.8 Lighthouse Targets
 
-| Metric | Target |
-|---|---|
-| Performance | ≥ 90 |
-| Accessibility | ≥ 95 |
-| Best Practices | ≥ 95 |
-| SEO | ≥ 95 |
-| First Contentful Paint (FCP) | < 1.5 s |
-| Largest Contentful Paint (LCP) | < 2.5 s |
-| Total Blocking Time (TBT) | < 200 ms |
-| Cumulative Layout Shift (CLS) | < 0.1 |
-| Critical bundle (gzip) | < 200 KB |
+| Metric                         | Target   |
+| ------------------------------ | -------- |
+| Performance                    | ≥ 90     |
+| Accessibility                  | ≥ 95     |
+| Best Practices                 | ≥ 95     |
+| SEO                            | ≥ 95     |
+| First Contentful Paint (FCP)   | < 1.5 s  |
+| Largest Contentful Paint (LCP) | < 2.5 s  |
+| Total Blocking Time (TBT)      | < 200 ms |
+| Cumulative Layout Shift (CLS)  | < 0.1    |
+| Critical bundle (gzip)         | < 200 KB |
 
 ### 16.9 Verification
 
@@ -2012,17 +2105,17 @@ Every meaningful step gets a structured commit so the git log tells a clear stor
 
 ### 20.1 Commit Per Logical Step
 
-| Scenario | When to commit | Example message |
-|---|---|---|
-| Scaffolding | After project init, deps installed, dev server verified | `feat: scaffold Next.js app with Tailwind and ESLint` |
-| New component | After component file + registry entry + docs metadata | `feat(ui): add NumberInput component with stepper` |
-| New page | After route file + content component + metadata export | `feat(docs): add /react-basics landing page` |
-| Bug fix | After fix is verified working | `fix: update AutoComplete internal state on value prop change` |
-| Convention cleanup | After batch revision of existing code | `refactor: add "use client" to 13 hook-using components` |
-| Configuration | After tooling change | `chore: add prettier-plugin-tailwindcss` |
-| SEO | After metadata, sitemap, or robots change | `feat(seo): add dynamic sitemap generation from registry` |
-| Refactor | After restructuring without behavior change | `refactor: convert function declarations to arrow functions` |
-| Polish | After lint/type fixes, minor cleanup | `style: fix unused imports and sort tailwind classes` |
+| Scenario           | When to commit                                          | Example message                                                |
+| ------------------ | ------------------------------------------------------- | -------------------------------------------------------------- |
+| Scaffolding        | After project init, deps installed, dev server verified | `feat: scaffold Next.js app with Tailwind and ESLint`          |
+| New component      | After component file + registry entry + docs metadata   | `feat(ui): add NumberInput component with stepper`             |
+| New page           | After route file + content component + metadata export  | `feat(docs): add /react-basics landing page`                   |
+| Bug fix            | After fix is verified working                           | `fix: update AutoComplete internal state on value prop change` |
+| Convention cleanup | After batch revision of existing code                   | `refactor: add "use client" to 13 hook-using components`       |
+| Configuration      | After tooling change                                    | `chore: add prettier-plugin-tailwindcss`                       |
+| SEO                | After metadata, sitemap, or robots change               | `feat(seo): add dynamic sitemap generation from registry`      |
+| Refactor           | After restructuring without behavior change             | `refactor: convert function declarations to arrow functions`   |
+| Polish             | After lint/type fixes, minor cleanup                    | `style: fix unused imports and sort tailwind classes`          |
 
 ### 20.2 Commit Style
 
@@ -2039,6 +2132,7 @@ Every meaningful step gets a structured commit so the git log tells a clear stor
 4. Move to the next step
 
 This produces a readable history like:
+
 ```
 feat: scaffold Next.js app with Tailwind and ESLint
 feat(seo): add dynamic sitemap and robots route handlers
@@ -2057,6 +2151,7 @@ refactor: add "use client" directive to client components
 Deploy to **Vercel** (free tier) — the most natural host for Next.js, with zero-config builds, automatic HTTPS, and instant preview deployments for every PR.
 
 **Why Vercel:**
+
 - Native Next.js support (detects framework automatically)
 - Automatic SSL and custom domain
 - Preview deployments with unique URLs per PR
@@ -2119,12 +2214,13 @@ jobs:
 ```
 
 **What each step does:**
-| Step | Command | Purpose |
-|---|---|---|
-| Install | `npm ci` | Clean install from lockfile |
-| Lint | `npm run lint` | ESLint + Prettier check |
-| Type check | `npx tsc --noEmit` | TypeScript compilation check |
-| Build | `npm run build` | Production build (Next.js) |
+
+| Step            | Command                 | Purpose                              |
+| --------------- | ----------------------- | ------------------------------------ |
+| Install         | `npm ci`                | Clean install from lockfile          |
+| Lint            | `npm run lint`          | ESLint + Prettier check              |
+| Type check      | `npx tsc --noEmit`      | TypeScript compilation check         |
+| Build           | `npm run build`         | Production build (Next.js)           |
 | Upload artifact | `upload-pages-artifact` | Persist build for deploy (main only) |
 
 ### 21.4 npm Scripts
@@ -2153,12 +2249,13 @@ Next.js provides standard scripts out of the box:
 5. Custom domain (optional): Add in Vercel dashboard → Domains
 
 **Automatic behavior once configured:**
-| Event | Action |
-|---|---|
-| Push to `main` | Production deploy to `x-components.vercel.app` |
-| Open PR | Preview deploy to `x-components-git-xxx.vercel.app` |
-| Merge PR | Production deploy triggered automatically |
-| Link posted in PR | Vercel bot posts preview URL |
+
+| Event             | Action                                              |
+| ----------------- | --------------------------------------------------- |
+| Push to `main`    | Production deploy to `x-components.vercel.app`      |
+| Open PR           | Preview deploy to `x-components-git-xxx.vercel.app` |
+| Merge PR          | Production deploy triggered automatically           |
+| Link posted in PR | Vercel bot posts preview URL                        |
 
 ### 21.6 PR Workflow
 
@@ -2181,10 +2278,11 @@ Developer creates branch → opens PR
 This docs site uses **SSR with Next.js** — no server-side environment variables are needed for basic operation. All configuration (theme, routes, component metadata) is embedded at build time.
 
 Future needs (if any):
-| Variable | Purpose | Required |
-|---|---|---|
+
+| Variable               | Purpose                        | Required                   |
+| ---------------------- | ------------------------------ | -------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for OG tags | No (hardcoded as fallback) |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics tracking ID | When analytics added |
+| `NEXT_PUBLIC_GA_ID`    | Google Analytics tracking ID   | When analytics added       |
 
 ### 21.8 Verification
 

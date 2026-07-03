@@ -22,7 +22,7 @@ export function useSessionStorage<T>(key: string, initialValue: T) {
         return nextValue
       })
     },
-    [key]
+    [key],
   )
 
   const remove = useCallback(() => {

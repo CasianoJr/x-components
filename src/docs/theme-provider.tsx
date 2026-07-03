@@ -23,9 +23,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("theme") as Theme | null
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light"
+    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
     const initial = stored ?? preferred
     setThemeState(initial)
     document.documentElement.classList.toggle("dark", initial === "dark")
@@ -40,8 +38,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggle = () => setTheme(theme === "light" ? "dark" : "light")
 
   return (
-    <ThemeContext.Provider value={{ theme, toggle, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggle, setTheme }}>{children}</ThemeContext.Provider>
   )
 }

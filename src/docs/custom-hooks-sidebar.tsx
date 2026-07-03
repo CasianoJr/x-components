@@ -17,7 +17,7 @@ export function CustomHooksSidebar() {
   const filtered = useMemo(() => {
     if (!search.trim()) return groups
     const q = search.toLowerCase()
-    const result: Record<string, typeof groups[string]> = {}
+    const result: Record<string, (typeof groups)[string]> = {}
     for (const [cat, items] of Object.entries(groups)) {
       const filtered = items.filter(
         (c) => c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q),
@@ -72,9 +72,7 @@ export function CustomHooksSidebar() {
             </div>
           ))}
           {Object.keys(filtered).length === 0 && (
-            <p className="px-2 py-8 text-center text-sm text-muted-foreground">
-              No hooks found
-            </p>
+            <p className="px-2 py-8 text-center text-sm text-muted-foreground">No hooks found</p>
           )}
         </nav>
       </ScrollArea>

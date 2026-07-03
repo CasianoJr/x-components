@@ -22,7 +22,7 @@ export const useLocalStorage = <T>(key: string, initialValue: T) => {
         return nextValue
       })
     },
-    [key]
+    [key],
   )
 
   const remove = useCallback(() => {
